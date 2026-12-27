@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SUTHERLAND — Optimal Engineering</title>
+<meta name="description" content="Sutherland Engineers — South African multidisciplinary consulting engineering practice. Structural, Civil, Mechanical, Electrical, Façade. Optimal Engineering.">
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1ea;
+  --paper-2:#ece7dc;
+  --ink:#191714;
+  --ink-soft:#3a362f;
+  --ink-faint:#8a8478;
+  --brass:#a8873e;
+  --brass-2:#c9a85c;
+  --blueprint:#2b4a6f;
+  --blueprint-line:rgba(43,74,111,.16);
+  --hair:rgba(25,23,20,.14);
+  --white:#fbfaf7;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'Space Grotesk',monospace;
+  --ease:cubic-bezier(.65,.05,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::selection{background:var(--brass);color:var(--white)}
+
+/* ---- blueprint grid backdrop ---- */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--blueprint-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--blueprint-line) 1px,transparent 1px);
+  background-size:56px 56px;
+  opacity:.5;
+  mask-image:radial-gradient(ellipse at 50% 40%,black 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,black 30%,transparent 75%);
+}
+
+/* ---- layout ---- */
+.wrap{position:relative;z-index:1}
+.container{width:min(1280px,92vw);margin-inline:auto}
+section{position:relative;padding:clamp(4.5rem,9vw,8.5rem) 0}
+
+/* ---- type ---- */
+.eyebrow{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--brass);display:flex;align-items:center;gap:.9rem;
+}
+.eyebrow::before{content:"";width:2.4rem;height:1px;background:var(--brass)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.01em}
+h1{font-size:clamp(2.9rem,7.2vw,6.4rem)}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+h3{font-size:clamp(1.3rem,2.2vw,1.7rem)}
+.lede{font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--ink-soft);font-weight:300;max-width:56ch}
+.mono-note{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ---- nav ---- */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem clamp(1.2rem,4vw,3rem);
+  transition:background .5s,backdrop-filter .5s,box-shadow .5s;
+}
+header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--hair)}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
+.logo svg{height:30px;width:auto}
+.logo .word{font-family:var(--serif);font-size:1.28rem;letter-spacing:.14em;text-transform:uppercase}
+.logo .sub{font-family:var(--mono);font-size:.58rem;letter-spacing:.34em;color:var(--brass);text-transform:uppercase;display:block;margin-top:-3px}
+nav.main{display:flex;gap:clamp(1rem,2.4vw,2.2rem);align-items:center}
+nav.main a{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-soft);text-decoration:none;position:relative;padding:.3rem 0;
+}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--brass);transition:width .4s var(--ease)}
+nav.main a:hover::after,nav.main a.active::after{width:100%}
+nav.main a.ai{color:var(--brass)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;position:relative;z-index:70}
+.burger span{position:absolute;left:0;width:100%;height:1.5px;background:var(--ink);transition:.4s var(--ease)}
+.burger span:nth-child(1){top:2px}.burger span:nth-child(2){top:10px}.burger span:nth-child(3){top:18px}
+body.menu-open .burger span:nth-child(1){top:10px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){top:10px;transform:rotate(-45deg)}
+
+/* mobile menu */
+.mobile-menu{
+  position:fixed;inset:0;z-index:55;background:var(--ink);color:var(--paper);
+  display:flex;flex-direction:column;justify-content:center;padding:0 8vw;
+  clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease);
+}
+body.menu-open .mobile-menu{clip-path:inset(0 0 0 0)}
+.mobile-menu a{
+  font-family:var(--serif);font-size:clamp(2rem,8vw,3.4rem);color:var(--paper);
+  text-decoration:none;padding:.4rem 0;border-bottom:1px solid rgba(244,241,234,.12);
+  display:flex;justify-content:space-between;align-items:baseline;
+}
+.mobile-menu a small{font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;color:var(--brass)}
+
+/* ---- hero ---- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:6rem}
+.hero .container{position:relative}
+.hero h1{max-width:14ch}
+.hero h1 .it{font-style:italic;font-weight:300;color:var(--brass)}
+.hero .lede{margin-top:1.6rem}
+.hero-meta{
+  position:absolute;right:0;top:0;text-align:right;font-family:var(--mono);
+  font-size:.7rem;letter-spacing:.22em;color:var(--ink-faint);text-transform:uppercase;
+}
+.hero-meta b{color:var(--brass);font-weight:500}
+.crosshair{position:absolute;width:14px;height:14px;opacity:.5}
+.crosshair::before,.crosshair::after{content:"";position:absolute;background:var(--ink-faint)}
+.crosshair::before{left:50%;top:0;bottom:0;width:1px}
+.crosshair::after{top:50%;left:0;right:0;height:1px}
+.scroll-hint{
+  position:absolute;bottom:2.4rem;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.34em;color:var(--ink-faint);
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+}
+.scroll-hint::after{content:"";width:1px;height:3rem;background:linear-gradient(var(--ink-faint),transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---- ticker ---- */
+.ticker{border-block:1px solid var(--hair);padding:1.1rem 0;overflow:hidden;background:var(--paper-2)}
+.ticker .track{display:flex;gap:3.5rem;white-space:nowrap;animation:tick 30s linear infinite;width:max-content}
+.ticker span{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)}
+.ticker span i{color:var(--brass);font-style:normal;margin-right:.8rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---- about ---- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.about-grid .lede{margin-top:1.4rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:2.4rem}
+.stat{background:var(--paper);padding:1.6rem 1.4rem}
+.stat b{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;display:block;color:var(--brass)}
+.stat span{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ---- projects ---- */
+#projects .head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.filters{display:flex;gap:.55rem;flex-wrap:wrap}
+.chip{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:.55rem 1rem;border:1px solid var(--hair);border-radius:99px;background:transparent;
+  color:var(--ink-soft);cursor:pointer;transition:.35s var(--ease);
+}
+.chip:hover{border-color:var(--brass);color:var(--brass)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.on:hover{color:var(--paper)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.proj{
+  position:relative;background:var(--paper);aspect-ratio:4/3.1;overflow:hidden;cursor:pointer;
+  display:flex;align-items:flex-end;
+}
+.proj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .8s;filter:saturate(.82) contrast(1.02)}
+.proj:hover img{transform:scale(1.06);filter:saturate(1) contrast(1.05)}
+.proj .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(25,23,20,.72) 0%,rgba(25,23,20,.12) 46%,transparent 70%);opacity:.9;transition:opacity .5s}
+.proj:hover .veil{opacity:1}
+.proj .cap{position:relative;padding:1.2rem 1.3rem;color:var(--paper);width:100%}
+.proj .cap h3{font-size:1.12rem;font-weight:400;letter-spacing:.01em}
+.proj .cap .disc{font-family:var(--mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--brass-2);display:block;margin-bottom:.4rem}
+.proj .coord{
+  position:absolute;top:.9rem;right:1rem;font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.14em;color:rgba(251,250,247,.65);text-transform:uppercase;
+}
+.proj .corner{position:absolute;width:12px;height:12px;border:1px solid rgba(251,250,247,.5);opacity:0;transition:.5s var(--ease)}
+.proj .corner.tl{top:.7rem;left:.7rem;border-right:0;border-bottom:0}
+.proj .corner.br{bottom:.7rem;right:.7rem;border-left:0;border-top:0}
+.proj:hover .corner{opacity:1}
+.proj.hide{display:none}
+
+/* project detail overlay */
+.pdetail{
+  position:fixed;inset:0;z-index:80;background:var(--paper);
+  transform:translateY(100%);transition:transform .8s var(--ease);
+  overflow-y:auto;
+}
+.pdetail.open{transform:translateY(0)}
+.pdetail .bar{
+  position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem clamp(1.2rem,4vw,3rem);background:rgba(244,241,234,.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--hair);z-index:5;
+}
+.pdetail .bar .t{font-family:var(--mono);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint)}
+.pdetail .bar button{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  background:none;border:1px solid var(--hair);border-radius:99px;padding:.5rem 1.1rem;cursor:pointer;color:var(--ink);
+  transition:.3s;
+}
+.pdetail .bar button:hover{border-color:var(--brass);color:var(--brass)}
+.pdetail .hero-img{height:62svh;min-height:340px;position:relative;overflow:hidden}
+.pdetail .hero-img img{width:100%;height:100%;object-fit:cover}
+.pdetail .hero-img .scan{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(43,74,111,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(43,74,111,.12) 1px,transparent 1px);
+  background-size:48px 48px;mix-blend-mode:multiply;
+}
+.pdetail .body{padding:clamp(2.4rem,5vw,4.5rem) 0}
+.pdetail .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:2.4rem 0}
+.pdetail .spec{background:var(--paper);padding:1.1rem 1.2rem}
+.pdetail .spec b{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.4rem}
+.pdetail .spec span{font-family:var(--serif);font-size:1.15rem}
+.pdetail .desc{max-width:64ch;color:var(--ink-soft);font-weight:300;font-size:1.05rem}
+
+/* ---- expertise ---- */
+.exp-list{border-top:1px solid var(--hair)}
+.exp-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:1.6rem;align-items:baseline;
+  padding:1.5rem .4rem;border-bottom:1px solid var(--hair);cursor:pointer;
+  transition:background .4s,padding .4s var(--ease);position:relative;
+}
+.exp-row:hover{background:var(--paper-2);padding-left:1.2rem}
+.exp-row .num{font-family:var(--mono);font-size:.68rem;color:var(--brass);letter-spacing:.14em}
+.exp-row .name{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:400}
+.exp-row .tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+.exp-row .arrow{font-family:var(--mono);color:var(--brass);opacity:0;transform:translateX(-8px);transition:.4s var(--ease)}
+.exp-row:hover .arrow{opacity:1;transform:none}
+
+/* ---- AI strategy ---- */
+.ai-sec{background:var(--ink);color:var(--paper)}
+.ai-sec .eyebrow{color:var(--brass-2)}
+.ai-sec .eyebrow::before{background:var(--brass-2)}
+.ai-sec h2{color:var(--paper)}
+.ai-sec .lede{color:rgba(244,241,234,.72)}
+.timeline{margin-top:3.5rem;border-left:1px solid rgba(244,241,234,.18);padding-left:clamp(1.4rem,3vw,2.6rem)}
+.tl-item{position:relative;padding:0 0 2.6rem}
+.tl-item::before{
+  content:"";position:absolute;left:calc(-1*clamp(1.4rem,3vw,2.6rem) - 4.5px);top:.42em;
+  width:9px;height:9px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px rgba(168,135,62,.22);
+}
+.tl-item .yr{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;color:var(--brass-2);text-transform:uppercase}
+.tl-item h3{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:.5rem 0 .6rem;color:var(--paper)}
+.tl-item p{color:rgba(244,241,234,.68);max-width:60ch;font-weight:300;font-size:.98rem}
+.tl-item .pill{
+  display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid rgba(201,168,92,.4);color:var(--brass-2);border-radius:99px;padding:.3rem .8rem;margin:.7rem .5rem 0 0;
+}
+
+/* ---- careers ---- */
+.career-card{
+  border:1px solid var(--hair);padding:clamp(1.6rem,3vw,2.6rem);background:var(--paper);
+  display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center;margin-bottom:1px;
+  transition:.4s var(--ease);
+}
+.career-card:hover{background:var(--paper-2);border-color:var(--brass)}
+.career-card h3{font-size:1.3rem}
+.career-card .loc{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+.career-card .req{color:var(--ink-soft);font-weight:300;margin-top:.6rem;max-width:62ch;font-size:.95rem}
+.apply-btn{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid var(--ink);border-radius:99px;padding:.8rem 1.6rem;color:var(--ink);text-decoration:none;
+  transition:.35s var(--ease);white-space:nowrap;
+}
+.apply-btn:hover{background:var(--ink);color:var(--paper)}
+
+/* ---- dispatch (news) ---- */
+.dispatch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.dispatch{background:var(--paper);padding:1.8rem 1.5rem;display:flex;flex-direction:column;gap:.8rem;min-height:220px;transition:.4s}
+.dispatch:hover{background:var(--paper-2)}
+.dispatch .dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+.dispatch h3{font-size:1.16rem;font-weight:400}
+.dispatch p{color:var(--ink-soft);font-weight:300;font-size:.92rem;flex:1}
+.dispatch .open-pdf{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--brass);
+  align-self:flex-start;padding-bottom:.2rem;transition:.3s;
+}
+.dispatch .open-pdf:hover{color:var(--brass)}
+
+/* ---- contact ---- */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.office{background:var(--paper);padding:2rem 1.6rem}
+.office h3{font-size:1.25rem;margin-bottom:.9rem}
+.office address{font-style:normal;color:var(--ink-soft);font-weight:300;font-size:.95rem;line-height:1.9}
+.office a{color:var(--brass);text-decoration:none;font-family:var(--mono);font-size:.78rem}
+
+/* ---- footer ---- */
+footer{background:var(--ink);color:rgba(244,241,234,.7);padding:clamp(3rem,6vw,5rem) 0 2rem}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+footer h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass-2);margin-bottom:1.1rem}
+footer a{color:rgba(244,241,234,.7);text-decoration:none;display:block;padding:.28rem 0;font-size:.92rem;transition:.3s}
+footer a:hover{color:var(--paper)}
+footer .brand .word{font-family:var(--serif);font-size:1.5rem;color:var(--paper);letter-spacing:.1em;text-transform:uppercase}
+footer .brand p{margin-top:1rem;font-weight:300;max-width:34ch;font-size:.92rem}
+footer .base{border-top:1px solid rgba(244,241,234,.14);padding-top:1.6rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,234,.45)}
+
+/* ---- reveal ---- */
+.rv{opacity:0;transform:translateY(34px)}
+
+/* ---- responsive ---- */
+@media(max-width:960px){
+  .about-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .dispatch-grid{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  nav.main{display:none}
+  .burger{display:block}
+}
+@media(max-width:620px){
+  .proj-grid{grid-template-columns:1fr}
+  .dispatch-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-meta{position:static;text-align:left;margin-top:1.6rem}
+  .scroll-hint{display:none}
+  footer .cols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  .ticker .track{animation:none}
+  .scroll-hint::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header id="hdr">
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="36" height="36" stroke="#a8873e" stroke-width="1.6"/>
+      <path d="M8 30 L20 10 L32 30" stroke="#191714" stroke-width="2" fill="none"/>
+      <path d="M14 30 L20 20 L26 30" stroke="#a8873e" stroke-width="1.6" fill="none"/>
+    </svg>
+    <span>
+      <span class="word">Sutherland</span>
+      <span class="sub">Engineers · Est. 1991</span>
+    </span>
+  </a>
+  <nav class="main" aria-label="Primary">
+    <a href="#about">Practice</a>
+    <a href="#projects">Work</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#ai" class="ai">AI&nbsp;Strategy&nbsp;’27</a>
+    <a href="#careers">Careers</a>
+    <a href="#dispatch">Dispatch</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mmenu">
+  <a href="#about">Practice <small>01</small></a>
+  <a href="#projects">Work <small>02</small></a>
+  <a href="#expertise">Expertise <small>03</small></a>
+  <a href="#ai">AI Strategy ’27 <small>04</small></a>
+  <a href="#careers">Careers <small>05</small></a>
+  <a href="#dispatch">Dispatch <small>06</small></a>
+  <a href="#contact">Contact <small>07</small></a>
+</div>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="crosshair" style="top:-1.5rem;left:-1.5rem"></div>
+      <p class="eyebrow rv">Multidisciplinary Consulting Engineering</p>
+      <h1 class="rv" style="margin-top:1.4rem">Optimal<br><span class="it">Engineering</span><br>for the built world.</h1>
+      <p class="lede rv">Sutherland Engineers is a South African multidisciplinary practice — structural, civil, mechanical, electrical, and façade — delivering optimal engineering from concept to operational lifecycle. Offices in Cape Town, Johannesburg, Durban and Nairobi.</p>
+      <div class="hero-meta rv">
+        <div><b>34</b> years of practice</div>
+        <div><b>10</b> engineering disciplines</div>
+        <div><b>4</b> offices · <b>2</b> countries</div>
+        <div style="margin-top:.6rem">33°55′S 18°25′E · CAPE TOWN</div>
+      </div>
+    </div>
+    <div class="scroll-hint">SCROLL</div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="track" id="ticktrack">
+      <span><i>◆</i>Structural</span><span><i>◆</i>Civil</span><span><i>◆</i>Mechanical</span>
+      <span><i>◆</i>HVAC</span><span><i>◆</i>Fire</span><span><i>◆</i>Wet Services</span>
+      <span><i>◆</i>Electrical</span><span><i>◆</i>Electronic</span><span><i>◆</i>Façade</span>
+      <span><i>◆</i>Vertical Transportation</span><span><i>◆</i>Energy Modelling</span><span><i>◆</i>Sustainable Design</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about-grid">
+      <div>
+        <p class="eyebrow rv">01 — The Practice</p>
+        <h2 class="rv" style="margin-top:1.2rem">A philosophy of<br><em style="font-weight:300">optimisation</em>.</h2>
+        <p class="lede rv" style="margin-top:1.4rem">Founded in 1991, Sutherland is committed to thoroughly optimising all engineering aspects under our control — offering optimal engineering solutions, innovative and proactive planning, technologically cutting-edge design and personal, hands-on attention to our clients.</p>
+        <p class="lede rv" style="margin-top:1rem">Our motto — <strong style="font-family:var(--serif);font-style:italic;color:var(--brass)">optimal engineering</strong> — is not a slogan. It is a method: to explore worldwide trends, adopt early advances in materials and methods, and remain on the technological cutting edge through integrated BIM and collaborative teamwork across ten disciplines.</p>
+      </div>
+      <div>
+        <div class="stats rv">
+          <div class="stat"><b>1991</b><span>Founded</span></div>
+          <div class="stat"><b>10</b><span>Disciplines</span></div>
+          <div class="stat"><b>4</b><span>Offices</span></div>
+          <div class="stat"><b>2</b><span>Countries</span></div>
+        </div>
+        <div class="rv" style="margin-top:2rem">
+          <p class="mono-note">Memberships &amp; Affiliations</p>
+          <p style="margin-top:.7rem;color:var(--ink-soft);font-weight:300;font-size:.94rem">
+            CESA · SAISC · ECSA · SAICE · GBCSA · CTBUH (Founding Member) · SAPOA · ASHRAE · SAIEE
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="head">
+        <div>
+          <p class="eyebrow rv">02 — Selected Work</p>
+          <h2 class="rv" style="margin-top:1.2rem">The portfolio.</h2>
+        </div>
+        <div class="filters rv" id="filters" role="tablist" aria-label="Filter projects by discipline">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="Commercial Offices">Commercial</button>
+          <button class="chip" data-f="Homes">Homes</button>
+          <button class="chip" data-f="Apartments">Apartments</button>
+          <button class="chip" data-f="Mixed Use">Mixed Use</button>
+          <button class="chip" data-f="Industrial">Industrial</button>
+          <button class="chip" data-f="Hotels">Hotels</button>
+          <button class="chip" data-f="Retail">Retail</button>
+          <button class="chip" data-f="Education">Education</button>
+          <button class="chip" data-f="Medical">Medical</button>
+        </div>
+      </div>
+      <div class="proj-grid rv" id="projGrid"><!-- js --></div>
+      <p class="mono-note rv" style="margin-top:1.6rem" id="countNote"></p>
+    </div>
+  </section>
+
+  <!-- PROJECT DETAIL OVERLAY -->
+  <div class="pdetail" id="pdetail" role="dialog" aria-modal="true" aria-label="Project detail">
+    <div class="bar">
+      <span class="t" id="pdTag">PROJECT FILE</span>
+      <button id="pdClose">Close ✕</button>
+    </div>
+    <div class="hero-img"><img id="pdImg" src="" alt=""><div class="scan"></div></div>
+    <div class="container body">
+      <p class="eyebrow" id="pdDisc"></p>
+      <h2 id="pdTitle" style="margin-top:1rem"></h2>
+      <div class="specs" id="pdSpecs"></div>
+      <p class="desc" id="pdDesc"></p>
+    </div>
+  </div>
+
+  <!-- EXPERTISE -->
+  <section id="expertise">
+    <div class="container">
+      <p class="eyebrow rv">03 — Expertise</p>
+      <h2 class="rv" style="margin-top:1.2rem;margin-bottom:3rem">Ten disciplines.<br>One integrated mind.</h2>
+      <div class="exp-list rv" id="expList">
+        <div class="exp-row"><span class="num">/01</span><span class="name">Structural</span><span class="tag">Frames · Precast · Foundations</span><span class="arrow">→</span></div>
+        <div class="exp-row"><span class="num">/02</span><span class="name">Civil</span><span class="tag">Roads · Stormwater · Earthworks</span><span class="arrow">→</span></div>
+        <div class="exp-row"><span class="num">/03</span><span class="name">Mechanical — HVAC</span><span class="tag">Climate · Energy Modelling</span><span class="arrow">→</span></div>
+        <div class="exp-row"><span class="num">/04</span><span class="name">Fire Design</span><span class="tag">Life Safety · NFPA · BS</span><span class="arrow">→</span></div>
+        <div class="exp-row"><span class="num">/05</span><span class="name">Wet Services</span><span class="tag">Water · Drainage · Reticulation</span><span class="arrow">→</span></div>
+        <div class="exp-row"><span class="num">/06</span><span class="name">Electrical</span><span class="tag">Power · Lightning · Extra Low</span><span class="arrow">→</span></div>
+        <div class="exp-row"><span class="num">/07</span><span class="name">Electronic</span><span class="tag">Security · Comms · BMS</span><span class="arrow">→</span></div>
+        <div class="exp-row"><span class="num">/08</span><span class="name">Vertical Transportation</span><span class="tag">Lifts · Escalators</span><span class="arrow">→</span></div>
+        <div class="exp-row"><span class="num">/09</span><span class="name">Façade</span><span class="tag">Envelope · Curtain Wall · Performance</span><span class="arrow">→</span></div>
+        <div class="exp-row"><span class="num">/10</span><span class="name">Sustainable Design</span><span class="tag">Green Star · Carbon · Materials</span><span class="arrow">→</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI STRATEGY -->
+  <section id="ai" class="ai-sec">
+    <div class="container">
+      <p class="eyebrow rv">04 — The Roadmap</p>
+      <h2 class="rv" style="margin-top:1.2rem">An AI strategy<br>for 2027&nbsp;→&nbsp;2032.</h2>
+      <p class="lede rv" style="margin-top:1.4rem">Sutherland is not waiting for the industry to change. We are integrating sovereign, local artificial intelligence into the engineering workflow — beginning with retrieval-augmented generation that runs on our own hardware, and a durable agent that remembers every project, every decision, every lesson. Six years. One compounding advantage.</p>
+
+      <div class="timeline">
+        <div class="tl-item rv">
+          <span class="yr">2027 — Foundation</span>
+          <h3>Local Sovereign RAG</h3>
+          <p>Deploy retrieval-augmented generation on local, sovereign hardware. Every standard, every specification, every past project — indexed and queryable, never leaving the building. No per-token bills. No cloud dependency. No data leaving South African soil.</p>
+          <span class="pill">Sovereign Compute</span><span class="pill">Local LLM</span><span class="pill">Vector Index</span>
+        </div>
+        <div class="tl-item rv">
+          <span class="yr">2028 — Memory</span>
+          <h3>Durable Agent</h3>
+          <p>A persistent engineering agent that survives across sessions — carrying institutional memory forward. It learns our methods, our clients, our corrections. The engineer's assistant becomes a member of the team, not a tool you reopen each morning.</p>
+          <span class="pill">Durable Persistence</span><span class="pill">Agent Memory</span><span class="pill">Autonomy</span>
+        </div>
+        <div class="tl-item rv">
+          <span class="yr">2029 — Integration</span>
+          <h3>BIM ↔ Intelligence</h3>
+          <p>Wire the agent into the BIM pipeline. Clash detection, code compliance, and spec verification run continuously — the model checks itself against the corpus of our own accumulated knowledge before a human ever opens the file.</p>
+          <span class="pill">BIM Pipeline</span><span class="pill">Auto-QA</span><span class="pill">Code Check</span>
+        </div>
+        <div class="tl-item rv">
+          <span class="yr">2030 — Scale</span>
+          <h3>Multi-Office Cognition</h3>
+          <p>Cape Town, Johannesburg, Durban, Nairobi — one shared cognition. The agent propagates knowledge across offices instantly. A lesson learned on a Nairobi hospital becomes available to a Cape Town logistics park in seconds.</p>
+          <span class="pill">Distributed Memory</span><span class="pill">Cross-Office</span>
+        </div>
+        <div class="tl-item rv">
+          <span class="yr">2031 — Client Front</span>
+          <h3>Client-Facing Intelligence</h3>
+          <p>Secure, client-facing query interfaces over the project corpus. Clients ask their own questions of their own buildings — structural history, maintenance logs, compliance status — answered by the agent, scoped and governed.</p>
+          <span class="pill">Client RAG</span><span class="pill">Governance</span><span class="pill">Scoped Access</span>
+        </div>
+        <div class="tl-item rv">
+          <span class="yr">2032 — Compounding</span>
+          <h3>The House Mind</h3>
+          <p>Six years of compounding advantage. The practice that thoughtfully integrated AI early now designs faster, verifies more, learns continuously — and offers clients something no competitor can replicate: an engineering mind that never forgets.</p>
+          <span class="pill">Institutional Memory</span><span class="pill">Moat</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREERS -->
+  <section id="careers">
+    <div class="container">
+      <p class="eyebrow rv">05 — Careers</p>
+      <h2 class="rv" style="margin-top:1.2rem">Work with us.</h2>
+      <p class="lede rv" style="margin-top:1.2rem;margin-bottom:3rem">We are looking for dynamic engineers who want personal, hands-on attention — and the latitude to do the best work of their careers. Current opportunities, Cape Town (Granger Bay):</p>
+
+      <div class="career-card rv">
+        <div>
+          <h3>Mechanical — Fire Engineer</h3>
+          <span class="loc">Cape Town · Granger Bay · Full-time</span>
+          <p class="req">3+ years relevant BIM modelling experience. Software: Revit 3D. Familiarity with NFPA and BS codes an advantage — or having worked in that environment. A dynamic fire engineer to join our mechanical team.</p>
+        </div>
+        <a class="apply-btn" href="mailto:careers@sutherlandengineers.com?subject=Application%20—%20Fire%20Engineer">Apply ↗</a>
+      </div>
+
+      <div class="career-card rv">
+        <div>
+          <h3>Structural Engineer — Graduate / Candidate</h3>
+          <span class="loc">Cape Town · Granger Bay · Full-time</span>
+          <p class="req">BSc Eng / BEng (Civil or Structural) recently completed or near completion. ECSA registration in progress. Strong analytical mindset, eager to learn across a multidisciplinary team.</p>
+        </div>
+        <a class="apply-btn" href="mailto:careers@sutherlandengineers.com?subject=Application%20—%20Structural%20Graduate">Apply ↗</a>
+      </div>
+
+      <div class="career-card rv">
+        <div>
+          <h3>BIM Coordinator — Mechanical Services</h3>
+          <span class="loc">Cape Town · Granger Bay · Full-time</span>
+          <p class="req">Revit MEP experience, clash detection workflows, coordination across disciplines. Navisworks or equivalent. A coordinator who thinks beyond the model — buildability first.</p>
+        </div>
+        <a class="apply-btn" href="mailto:careers@sutherlandengineers.com?subject=Application%20—%20BIM%20Coordinator">Apply ↗</a>
+      </div>
+
+      <p class="mono-note rv" style="margin-top:2.4rem">To apply: email CV + cover letter to <a href="mailto:careers@sutherlandengineers.com" style="color:var(--brass)">careers@sutherlandengineers.com</a></p>
+    </div>
+  </section>
+
+  <!-- DISPATCH (news) -->
+  <section id="dispatch">
+    <div class="container">
+      <p class="eyebrow rv">06 — Dispatch</p>
+      <h2 class="rv" style="margin-top:1.2rem">From the field.</h2>
+      <p class="lede rv" style="margin-top:1.2rem;margin-bottom:3rem">Project features, awards, and thinking from the practice. Open the full brief in-browser.</p>
+      <div class="dispatch-grid rv" id="dispatchGrid"><!-- js --></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <p class="eyebrow rv">07 — Contact</p>
+      <h2 class="rv" style="margin-top:1.2rem">Four offices.<br>One standard.</h2>
+      <p class="lede rv" style="margin-top:1.2rem;margin-bottom:3rem">No forms. Just people. Call, write, or walk in — we answer.</p>
+      <div class="contact-grid rv">
+        <div class="office">
+          <h3>Cape Town</h3>
+          <address>2A Nautica Building<br>The Water Club<br>Beach Road, Granger Bay<br>8005<br><br><a href="tel:+27214250065">+27 21 425 0065</a><br><a href="mailto:office@sutherlandengineers.com">office@sutherlandengineers.com</a></address>
+        </div>
+        <div class="office">
+          <h3>Johannesburg</h3>
+          <address>Ground Floor<br>25 Rudd Road<br>Illovo<br>2193<br><br><a href="tel:+27112681412">+27 11 268 1412</a><br><a href="mailto:office@sutherlandengineers.com">office@sutherlandengineers.com</a></address>
+        </div>
+        <div class="office">
+          <h3>Durban</h3>
+          <address>Suite 101<br>Ridgeside Office Park<br>77 Richefond Circle<br>Umhlanga Ridge, 4319<br><br><a href="tel:+27315663435">+27 31 566 3435</a><br><a href="mailto:office@sutherlandengineers.com">office@sutherlandengineers.com</a></address>
+        </div>
+        <div class="office">
+          <h3>Kenya — Nairobi</h3>
+          <address>P.O. Box 856-00606<br>Nairobi<br><br><a href="tel:+254735060982">+254 735 060 982</a><br><a href="mailto:kenya@sutherlandengineers.com">kenya@sutherlandengineers.com</a></address>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div class="brand">
+        <div class="word">Sutherland</div>
+        <p>Optimal engineering — structural, civil, mechanical, electrical and façade — since 1991.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <a href="#about">Practice</a><a href="#projects">Work</a><a href="#expertise">Expertise</a><a href="#ai">AI Strategy</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#careers">Careers</a><a href="#dispatch">Dispatch</a><a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="https://www.facebook.com/sutherlandengineers" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/sutherlandengineers" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/channel/UCsGHQaF0hDL1_n9wbuHY6Ug" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2027 Sutherland Engineers</span>
+      <span>Cape Town · Johannesburg · Durban · Nairobi</span>
+      <span>Optimal Engineering</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- data (embedded) ---------- */
+const PROJECTS = [
+ {t:"Indlovu Logistics Park",d:"Industrial",loc:"Montague Gardens, Cape Town",img:"assets/images/indlovu-logistics-park.jpg",desc:"38,600 m² modern logistics park in Montague Gardens, Cape Town. Full structural, civil and services engineering for a contemporary distribution facility.",disc:"Structural · Civil"},
+ {t:"Amazon Corporate Offices",d:"Commercial Offices",loc:"Riverlands, Cape Town",img:"assets/images/amazon-corporate-offices.jpg",desc:"45,000 m² of AAA-grade fit-out and infrastructure for Amazon's corporate head office — award-winning interior and sustainable development.",disc:"Structural · Mechanical · Electrical"},
+ {t:"The Paradigm",d:"Mixed Use",loc:"Cape Town",img:"assets/images/the-paradigm.jpeg",desc:"Premium mixed-use residential development with 243 apartments — a landmark in the Cape Town CBD skyline.",disc:"Structural · Façade"},
+ {t:"Oceans Hotel Radisson Blu",d:"Hotels",loc:"Oceans, Cape Town",img:"assets/images/oceans-hotel-radisson-blu.jpg",desc:"200-key Radisson Blu Hotel within the Oceans mixed-use development — full multi-disciplinary engineering.",disc:"Structural · Mechanical · Fire"},
+ {t:"Oceans Mall",d:"Retail",loc:"Oceans, Cape Town",img:"assets/images/oceans-mall.jpg",desc:"30,000 m² high-end retail component inside the Oceans mixed-use development.",disc:"Structural · HVAC"},
+ {t:"Oceans North Tower Residence",d:"Apartments",loc:"Oceans, Cape Town",img:"assets/images/oceans-north-tower-residence.jpg",desc:"616 residential apartments inside the Oceans mixed-use development — one of the largest residential towers on the waterfront.",disc:"Structural · Vertical Transportation"},
+ {t:"JT Ross Developments",d:"Industrial",loc:"Various",img:"assets/images/jt-ross-developments.jpg",desc:"Over 400,000 m² of industrial buildings constructed since 2013 — a long-running partnership across the Western Cape.",disc:"Structural · Civil"},
+ {t:"Willowvale Warehouse",d:"Industrial",loc:"Harare, Zimbabwe",img:"assets/images/willowvale-warehouse.jpg",desc:"28,000 m² warehouse — sub-Saharan Africa portfolio, delivered with full civil and structural engineering.",disc:"Structural · Civil"},
+ {t:"Iron Man House",d:"Homes",loc:"Pengilly, Cape Town",img:"",desc:"A striking private residence — engineered for its site, its client, and the future.",disc:"Structural"},
+ {t:"Arterial Industrial Estate",d:"Industrial",loc:"Blackheath, Cape Town",img:"",desc:"Phase 2 of the Arterial Industrial Estate — a model of contemporary industrial park engineering.",disc:"Structural · Civil"},
+ {t:"Hesto Harness",d:"Industrial",loc:"Somerset West",img:"",desc:"Industrial harness manufacturing facility — structural and services engineering.",disc:"Structural · Mechanical"},
+ {t:"ND Engineering",d:"Industrial",loc:"Various",img:"",desc:"Engineering works and industrial facilities across the portfolio.",disc:"Structural"},
+ {t:"British American Tobacco",d:"Commercial Offices",loc:"Campus",img:"",desc:"Corporate campus works for British American Tobacco.",disc:"Structural · Civil"},
+ {t:"Milner Road",d:"Commercial Offices",loc:"Milner Road, Cape Town",img:"",desc:"Office development on Milner Road — structural and envelope engineering.",disc:"Structural · Façade"}
+];
+
+const DISPATCH = [
+ {t:"The One — Stellenbosch",dt:"Aug 2025",d:"Best Residential Development, SAPOA Innovative Excellence Awards. A milestone residential project in Stellenbosch.",pdf:"#"},
+ {t:"Eneo at Tatu Central",dt:"Jun 2025",d:"Kenya portfolio — the Eneo development at Tatu Central, engineered across disciplines.",pdf:"#"},
+ {t:"Amazon Corporate Office",dt:"May 2025",d:"Best Commercial Office Development, Best Interior Design, Best Sustainable Development — SAPOA 2025.",pdf:"#"},
+ {t:"Green School, Paarl-Franschhoek Valley",dt:"Dec 2024",d:"Sustainable design in education — a green school in the Franschhoek Valley.",pdf:"#"},
+ {t:"14 Dock Road, Canal District",dt:"Dec 2024",d:"V&A Waterfront — engineering the Canal District.",pdf:"#"},
+ {t:"The Rubik, Cape Town CBD",dt:"Dec 2024",d:"A CBD residential tower — the Rubik.",pdf:"#"},
+ {t:"ONE26 ON M, Sea Point",dt:"Dec 2024",d:"Sea Point residential — ONE26 on the M.",pdf:"#"},
+ {t:"Nine Palms, Century City",dt:"Dec 2024",d:"Century City mixed-use — Nine Palms.",pdf:"#"},
+ {t:"The Paradigm, Cape Town",dt:"Nov 2024",d:"Premium mixed-use development — The Paradigm.",pdf:"#"},
+ {t:"DSK Stem Centre, Cape Town",dt:"Nov 2024",d:"Education infrastructure — the DSK Stem Centre.",pdf:"#"},
+ {t:"St. Vincent RC Primary",dt:"Jul 2023",d:"Primary school engineering — St. Vincent RC.",pdf:"#"},
+ {t:"Victoria Hospital",dt:"Nov 2022",d:"Healthcare engineering — Victoria Hospital.",pdf:"#"}
+];
+
+/* ---------- render projects ---------- */
+const grid=document.getElementById('projGrid');
+const countNote=document.getElementById('countNote');
+function renderProjects(filter){
+  grid.innerHTML='';
+  let n=0;
+  PROJECTS.forEach((p,i)=>{
+    if(filter!=='all' && p.d!==filter) return;
+    n++;
+    const el=document.createElement('article');
+    el.className='proj';
+    el.dataset.d=p.d;
+    const img=p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy">`:`<div style="position:absolute;inset:0;background:linear-gradient(135deg,#e7e1d2,#d8cfba)"></div>`;
+    el.innerHTML=`${img}<div class="veil"></div>
+      <span class="corner tl"></span><span class="corner br"></span>
+      <span class="coord">${String(i+1).padStart(3,'0')} · ${p.loc}</span>
+      <div class="cap"><span class="disc">${p.disc}</span><h3>${p.t}</h3></div>`;
+    el.addEventListener('click',()=>openProject(p));
+    grid.appendChild(el);
+    gsap.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.7,delay:(n%9)*.05,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 92%'}});
+  });
+  countNote.textContent=`${n} project${n===1?'':'s'} shown`;
+}
+renderProjects('all');
+
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on');
+  renderProjects(b.dataset.f);
+});
+
+/* ---------- project detail ---------- */
+const pd=document.getElementById('pdetail');
+function openProject(p){
+  document.getElementById('pdTitle').textContent=p.t;
+  document.getElementById('pdDisc').textContent=p.disc;
+  document.getElementById('pdDesc').textContent=p.desc;
+  document.getElementById('pdImg').src=p.img||'';
+  document.getElementById('pdTag').textContent='PROJECT FILE · '+p.loc;
+  const specs=document.getElementById('pdSpecs');
+  specs.innerHTML=`
+    <div class="spec"><b>Discipline</b><span>${p.disc}</span></div>
+    <div class="spec"><b>Category</b><span>${p.d}</span></div>
+    <div class="spec"><b>Location</b><span>${p.loc}</span></div>
+    <div class="spec"><b>Status</b><span>Built</span></div>`;
+  pd.classList.add('open');
+  document.body.style.overflow='hidden';
+  gsap.fromTo('#pdetail .body > *',{opacity:0,y:26},{opacity:1,y:0,stagger:.06,duration:.7,delay:.35,ease:'power3.out'});
+}
+function closeProject(){pd.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('pdClose').addEventListener('click',closeProject);
+pd.addEventListener('click',e=>{if(e.target===pd)closeProject()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProject()});
+
+/* ---------- render dispatch ---------- */
+const dg=document.getElementById('dispatchGrid');
+DISPATCH.forEach(d=>{
+  const el=document.createElement('article');
+  el.className='dispatch';
+  el.innerHTML=`<span class="dt">${d.dt}</span><h3>${d.t}</h3><p>${d.d}</p>
+    <a class="open-pdf" href="${d.pdf}" target="_blank" rel="noopener">Open PDF ↗</a>`;
+  dg.appendChild(el);
+  gsap.fromTo(el,{opacity:0,y:24},{opacity:1,y:0,duration:.6,scrollTrigger:{trigger:el,start:'top 92%'}});
+});
+
+/* ---------- reveal ---------- */
+gsap.utils.toArray('.rv').forEach(el=>{
+  gsap.fromTo(el,{opacity:0,y:34},{opacity:1,y:0,duration:.9,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+
+/* ---------- header ---------- */
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>40)},{passive:true});
+
+/* ---------- mobile menu ---------- */
+const burger=document.getElementById('burger');
+burger.addEventListener('click',()=>{
+  document.body.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded',document.body.classList.contains('menu-open'));
+});
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{
+  document.body.classList.remove('menu-open');
+}));
+
+/* ---------- ticker clone ---------- */
+const tt=document.getElementById('ticktrack');
+tt.innerHTML+=tt.innerHTML;
+
+/* ---------- active nav ---------- */
+const sections=['about','projects','expertise','ai','careers','dispatch','contact'];
+const navLinks=[...document.querySelectorAll('nav.main a')];
+addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=id});
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+</script>
+</body>
+</html>
