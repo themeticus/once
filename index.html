@@ -76,7 +76,7 @@ header{
   padding:1.1rem clamp(1.2rem,4vw,3rem);
   transition:background .5s,backdrop-filter .5s,box-shadow .5s;
 }
-header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--hair)}
+header.scrolled{background:rgba(244,241,234,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--hair)}
 .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
 .logo svg{height:30px;width:auto}
 .logo .word{font-family:var(--serif);font-size:1.28rem;letter-spacing:.14em;text-transform:uppercase}
@@ -110,6 +110,46 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0)}
 }
 .mobile-menu a small{font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;color:var(--brass)}
 
+/* ---- section nav / progress ---- */
+.section-nav{
+  position:fixed;right:clamp(.8rem,2vw,1.6rem);top:50%;transform:translateY(-50%);
+  z-index:50;display:flex;flex-direction:column;gap:.9rem;align-items:flex-end;
+}
+.section-nav a{
+  display:flex;align-items:center;gap:.7rem;text-decoration:none;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-faint);transition:.4s var(--ease);opacity:.55;
+}
+.section-nav a .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--ink-faint);transition:.4s var(--ease);flex-shrink:0;
+}
+.section-nav a .lbl{opacity:0;transform:translateX(6px);transition:.4s var(--ease);white-space:nowrap}
+.section-nav a:hover,.section-nav a.active{opacity:1;color:var(--ink)}
+.section-nav a:hover .lbl,.section-nav a.active .lbl{opacity:1;transform:none}
+.section-nav a.active .dot{background:var(--brass);box-shadow:0 0 0 4px rgba(168,135,62,.18)}
+@media(max-width:960px){.section-nav{display:none}}
+
+/* ---- back / forward bar ---- */
+.flow-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:58;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.7rem clamp(1.2rem,4vw,3rem);
+  background:rgba(244,241,234,.94);backdrop-filter:blur(12px);
+  border-top:1px solid var(--hair);
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  transform:translateY(100%);transition:transform .5s var(--ease);
+}
+.flow-bar.show{transform:translateY(0)}
+.flow-bar .prev,.flow-bar .next{
+  display:flex;align-items:center;gap:.5rem;color:var(--ink-soft);text-decoration:none;
+  transition:.3s;cursor:pointer;border:0;background:none;font:inherit;
+}
+.flow-bar .prev:hover,.flow-bar .next:hover{color:var(--brass)}
+.flow-bar .prev::before{content:"←"}
+.flow-bar .next::after{content:"→"}
+.flow-bar .mid{color:var(--ink-faint);font-size:.62rem}
+@media(max-width:620px){.flow-bar .mid{display:none}}
+
 /* ---- hero ---- */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:6rem}
 .hero .container{position:relative}
@@ -134,6 +174,10 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0)}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---- ticker ---- */
+.btn-ghost{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);padding:.85rem 1.7rem;text-decoration:none;transition:.4s var(--ease)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-solid{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--paper);background:var(--ink);border:1px solid var(--ink);padding:.85rem 1.7rem;text-decoration:none;transition:.4s var(--ease)}
+.btn-solid:hover{background:var(--brass);border-color:var(--brass);color:var(--white)}
 .ticker{border-block:1px solid var(--hair);padding:1.1rem 0;overflow:hidden;background:var(--paper-2)}
 .ticker .track{display:flex;gap:3.5rem;white-space:nowrap;animation:tick 30s linear infinite;width:max-content}
 .ticker span{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)}
@@ -327,6 +371,25 @@ footer .base{border-top:1px solid rgba(244,241,234,.14);padding-top:1.6rem;displ
 
 <div class="grid-bg" aria-hidden="true"></div>
 
+<!-- section progress nav (desktop) -->
+<nav class="section-nav" id="secNav" aria-label="Section navigation">
+  <a href="#top" data-sec="top"><span class="lbl">Top</span><span class="dot"></span></a>
+  <a href="#about" data-sec="about"><span class="lbl">Practice</span><span class="dot"></span></a>
+  <a href="#projects" data-sec="projects"><span class="lbl">Work</span><span class="dot"></span></a>
+  <a href="#expertise" data-sec="expertise"><span class="lbl">Expertise</span><span class="dot"></span></a>
+  <a href="#ai" data-sec="ai"><span class="lbl">AI Strategy</span><span class="dot"></span></a>
+  <a href="#careers" data-sec="careers"><span class="lbl">Careers</span><span class="dot"></span></a>
+  <a href="#dispatch" data-sec="dispatch"><span class="lbl">Dispatch</span><span class="dot"></span></a>
+  <a href="#contact" data-sec="contact"><span class="lbl">Contact</span><span class="dot"></span></a>
+</nav>
+
+<!-- flow bar: prev / next section -->
+<div class="flow-bar" id="flowBar" role="navigation" aria-label="Section flow">
+  <button class="prev" id="flowPrev" aria-label="Previous section">Previous</button>
+  <span class="mid" id="flowMid"></span>
+  <button class="next" id="flowNext" aria-label="Next section">Next</button>
+</div>
+
 <header id="hdr">
   <a class="logo" href="#top">
     <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -377,6 +440,10 @@ footer .base{border-top:1px solid rgba(244,241,234,.14);padding-top:1.6rem;displ
         <div><b>10</b> engineering disciplines</div>
         <div><b>4</b> offices · <b>2</b> countries</div>
         <div style="margin-top:.6rem">33°55′S 18°25′E · CAPE TOWN</div>
+      </div>
+      <div class="hero-cta rv" style="margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="#projects" class="btn-solid">View the work ↓</a>
+        <a href="#ai" class="btn-ghost">AI Strategy ’27</a>
       </div>
     </div>
     <div class="scroll-hint">SCROLL</div>
@@ -763,14 +830,64 @@ document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click
 const tt=document.getElementById('ticktrack');
 tt.innerHTML+=tt.innerHTML;
 
-/* ---------- active nav ---------- */
-const sections=['about','projects','expertise','ai','careers','dispatch','contact'];
-const navLinks=[...document.querySelectorAll('nav.main a')];
-addEventListener('scroll',()=>{
-  let cur='';
-  sections.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=id});
+/* ---------- section tracking + flow ---------- */
+const SECTIONS=['top','about','projects','expertise','ai','careers','dispatch','contact'];
+const secNav=document.getElementById('secNav');
+const secLinks=[...secNav.querySelectorAll('a')];
+const flowBar=document.getElementById('flowBar');
+const flowPrev=document.getElementById('flowPrev');
+const flowNext=document.getElementById('flowNext');
+const flowMid=document.getElementById('flowMid');
+let currentIdx=0;
+
+function goTo(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const y=el.getBoundingClientRect().top+scrollY-70;
+  scrollTo({top:y,behavior:'smooth'});
+}
+function updateFlow(){
+  let idx=0;
+  SECTIONS.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<innerHeight*.45)idx=i;
+  });
+  currentIdx=idx;
+  const cur=SECTIONS[idx];
+  secLinks.forEach(a=>a.classList.toggle('active',a.dataset.sec===cur));
+  // top nav
+  const navLinks=[...document.querySelectorAll('nav.main a')];
   navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
-},{passive:true});
+  // flow bar
+  flowBar.classList.toggle('show',scrollY>innerHeight*.5);
+  const hasPrev=idx>0, hasNext=idx<SECTIONS.length-1;
+  flowPrev.style.visibility=hasPrev?'visible':'hidden';
+  flowNext.style.visibility=hasNext?'visible':'hidden';
+  flowPrev.textContent=hasPrev?SECTIONS[idx-1].charAt(0).toUpperCase()+SECTIONS[idx-1].slice(1):'';
+  flowNext.textContent=hasNext?SECTIONS[idx+1].charAt(0).toUpperCase()+SECTIONS[idx+1].slice(1):'';
+  flowMid.textContent=(idx+1)+' / '+SECTIONS.length;
+}
+flowPrev.addEventListener('click',()=>goTo(SECTIONS[currentIdx-1]));
+flowNext.addEventListener('click',()=>goTo(SECTIONS[currentIdx+1]));
+secLinks.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goTo(a.dataset.sec)}));
+// smooth-scroll all hash links with header offset
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    if(id){e.preventDefault();goTo(id);}
+  });
+});
+addEventListener('scroll',updateFlow,{passive:true});
+updateFlow();
+
+/* keyboard nav */
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();goTo(SECTIONS[Math.min(currentIdx+1,SECTIONS.length-1)]);}
+  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();goTo(SECTIONS[Math.max(currentIdx-1,0)]);}
+  if(e.key==='Home'){e.preventDefault();goTo('top');}
+  if(e.key==='End'){e.preventDefault();goTo('contact');}
+});
 </script>
 </body>
 </html>
