@@ -822,7 +822,7 @@ AI_STEPS.forEach((s,i)=>{
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
   }
 
-  function scene(i,t,cx,cy,s){
+  function scene(i,t,cx,cy,s,ctx){
     const viz=AI_STEPS[i].scene;
     if(viz==='shield'){
       // sovereign cube of data, shielded from external queries
@@ -921,15 +921,19 @@ AI_STEPS.forEach((s,i)=>{
   function draw(i){
     const c=canvases[i];
     const ctx=c.getContext('2d');
-    const w=c.width=c.clientWidth*2, h=c.height=c.clientHeight*2;
+    const cw=c.clientWidth||c.parentElement.clientWidth||600;
+    const ch=c.clientHeight||c.parentElement.clientHeight||600;
+    const w=c.width=cw*2, h=c.height=ch*2;
     const cx=w/2, cy=h/2, s=Math.min(w,h)*.16;
     ctx.clearRect(0,0,w,h);
-    scene(i,states[i].t,cx,cy,s);
+    scene(i,states[i].t,cx,cy,s,ctx);
   }
   function tick(){
-    states.forEach((st,i)=>{if(st.active){st.t+=.005;draw(i);}});
+    states.forEach((st,i)=>{if(st.active){st.t+=.005;try{draw(i);}catch(e){window.__drawErr=e.message;}}});
     requestAnimationFrame(tick);
   }
+  // fallback for headless/hidden contexts where rAF stalls
+  setInterval(()=>{states.forEach((st,i)=>{if(st.active){st.t+=.005;try{draw(i);}catch(e){window.__drawErr=e.message;}}});},16);
   const obs=new IntersectionObserver(es=>{
     es.forEach(e=>{
       const i=canvases.indexOf(e.target);
@@ -937,6 +941,18 @@ AI_STEPS.forEach((s,i)=>{
     });
   },{threshold:0.15});
   canvases.forEach(c=>obs.observe(c));
+  // fallback: also check on scroll (some headless contexts don't fire IO)
+  function checkVisible(){
+    canvases.forEach((c,i)=>{
+      const r=c.getBoundingClientRect();
+      const vis=r.top<innerHeight&&r.bottom>0;
+      if(vis!==states[i].active)states[i].active=vis;
+    });
+  }
+  addEventListener('scroll',checkVisible,{passive:true});
+  addEventListener('resize',checkVisible);
+  checkVisible();
+  window.__aiDebug=()=>states.map(s=>s.active);
   tick();
 })();
 
