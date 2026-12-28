@@ -141,18 +141,24 @@ section{position:relative;z-index:1;padding:clamp(4rem,8vh,7rem) clamp(1.2rem,4v
 .chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:.45rem 1rem;border:1px solid var(--hair);border-radius:2rem;cursor:pointer;transition:.35s var(--ease);color:var(--ink-soft);background:none}
 .chip:hover{border-color:var(--brass);color:var(--brass)}
 .chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.4rem}
-.proj{position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--hair);background:var(--paper-2);aspect-ratio:4/3}
-.proj .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s var(--ease),filter .6s}
-.proj:hover .img{transform:scale(1.04);filter:brightness(.85)}
-.proj .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--paper-2),var(--paper));opacity:.6}
-.proj .fallback svg{width:40%;height:auto;opacity:.15}
-.proj .info{position:absolute;inset:auto 0 0 0;padding:1.2rem;background:linear-gradient(to top,rgba(25,23,20,.85),transparent);color:var(--paper);transform:translateY(30%);opacity:0;transition:.5s var(--ease)}
-.proj:hover .info{transform:none;opacity:1}
-.proj .info h4{font-family:var(--serif);font-size:1.1rem;font-weight:400;margin-bottom:.3rem}
-.proj .info .meta{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-2)}
-.proj .coord{position:absolute;top:.8rem;left:.8rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:rgba(244,241,234,.6);text-transform:uppercase}
-.proj .num{position:absolute;top:.8rem;right:.8rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;color:rgba(244,241,234,.5)}
+.proj-carousel{position:relative;overflow:hidden;border:1px solid var(--hair);background:var(--paper-2);aspect-ratio:16/9;cursor:grab;user-select:none;touch-action:pan-y}
+.proj-carousel:active{cursor:grabbing}
+.proj-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
+.proj-slide.active{opacity:1;pointer-events:auto}
+.proj-slide .img{position:absolute;inset:0;background-size:cover;background-position:center}
+.proj-slide .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--paper-2),var(--paper));opacity:.6}
+.proj-slide .fallback svg{width:40%;height:auto;opacity:.15}
+.proj-slide .info{position:absolute;inset:auto 0 0 0;padding:1.4rem 1.6rem;background:linear-gradient(to top,rgba(25,23,20,.88),transparent);color:var(--paper)}
+.proj-slide .info h4{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:.3rem}
+.proj-slide .info .meta{font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-2)}
+.proj-slide .info .ex{font-family:var(--sans);font-size:.82rem;line-height:1.5;color:rgba(244,241,234,.8);margin-top:.5rem;max-width:60ch}
+.proj-carousel .ctrl{position:absolute;bottom:1rem;right:1.2rem;display:flex;align-items:center;gap:.8rem;z-index:3}
+.proj-carousel .counter{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:rgba(244,241,234,.7)}
+.proj-carousel .arrow{width:40px;height:40px;border:1px solid rgba(244,241,234,.3);background:rgba(25,23,20,.4);color:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:.3s;font-size:1rem}
+.proj-carousel .arrow:hover{background:rgba(201,168,92,.3);border-color:var(--brass)}
+.proj-carousel .dots{position:absolute;bottom:1rem;left:1.2rem;display:flex;gap:.4rem;z-index:3}
+.proj-carousel .dot{width:8px;height:8px;border-radius:50%;background:rgba(244,241,234,.3);cursor:pointer;transition:.3s}
+.proj-carousel .dot.active{background:var(--brass);transform:scale(1.3)}
 
 /* ---- project detail overlay ---- */
 .pdetail{position:fixed;inset:0;z-index:80;background:var(--paper);overflow-y:auto;transform:translateY(100%);transition:transform .7s var(--ease);visibility:hidden}
@@ -459,7 +465,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
     <h2 class="sec-title">Selected <em>work</em>.</h2>
   </div>
   <div class="filter-chips rv" id="chips"></div>
-  <div class="proj-grid" id="projGrid"></div>
+  <div class="proj-carousel rv" id="projCarousel"></div>
   <p class="rv" style="font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--ink-faint);margin-top:1.4rem" id="countNote"></p>
 </section>
 
@@ -718,23 +724,61 @@ cats.forEach(c=>{
   chipsEl.appendChild(b);
 });
 
+let carouselList=[], carouselIdx=0, carouselTimer=null, carouselPaused=false;
 function renderProjects(filter){
-  const grid = document.getElementById('projGrid');
-  grid.innerHTML = '';
-  const list = filter==='All'?PROJECTS:PROJECTS.filter(p=>p.cat===filter);
-  list.forEach((p,i)=>{
+  const el = document.getElementById('projCarousel');
+  el.innerHTML = '';
+  carouselList = filter==='All'?PROJECTS:PROJECTS.filter(p=>p.cat===filter);
+  carouselIdx = 0;
+  carouselList.forEach((p,i)=>{
     const d = document.createElement('div');
-    d.className = 'proj';
+    d.className = 'proj-slide' + (i===0?' active':'');
     const bg = p.img ?
       `<div class="img" style="background-image:url('${p.img}')"></div>` :
       `<div class="fallback"><svg viewBox="0 0 40 40" fill="none"><rect x="2" y="2" width="36" height="36" stroke="currentColor" stroke-width="1"/><path d="M20 8 L12 32 M20 8 L28 32 M14 24 H26" stroke="currentColor" stroke-width="1.5"/></svg></div>`;
     d.innerHTML = bg +
-      `<span class="num">${String(i+1).padStart(2,'0')}</span>` +
-      `<div class="info"><h4>${p.t}</h4><div class="meta">${p.disc}</div></div>`;
+      `<div class="info"><h4>${p.t}</h4><div class="meta">${p.disc}</div><div class="ex">${p.ex}</div></div>`;
     d.onclick = ()=>openProject(PROJECTS.indexOf(p));
-    grid.appendChild(d);
+    el.appendChild(d);
   });
-  document.getElementById('countNote').textContent = list.length + ' project' + (list.length!==1?'s':'') + ' shown';
+  // controls
+  const ctrl = document.createElement('div');
+  ctrl.className = 'ctrl';
+  ctrl.innerHTML = `<span class="counter" id="carouselCounter">1 / ${carouselList.length}</span>` +
+    `<button class="arrow" id="carouselPrev" aria-label="Previous">←</button>` +
+    `<button class="arrow" id="carouselNext" aria-label="Next">→</button>`;
+  el.appendChild(ctrl);
+  // dots
+  const dots = document.createElement('div');
+  dots.className = 'dots';
+  carouselList.forEach((_,i)=>{
+    const dot = document.createElement('span');
+    dot.className = 'dot' + (i===0?' active':'');
+    dot.onclick = (e)=>{e.stopPropagation();goSlide(i);};
+    dots.appendChild(dot);
+  });
+  el.appendChild(dots);
+  // wire arrows
+  document.getElementById('carouselPrev').onclick = (e)=>{e.stopPropagation();goSlide(carouselIdx-1);};
+  document.getElementById('carouselNext').onclick = (e)=>{e.stopPropagation();goSlide(carouselIdx+1);};
+  // swipe
+  let sx=0, dragging=false;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.arrow')||e.target.closest('.dot'))return;dragging=true;sx=e.clientX;carouselPaused=true;});
+  el.addEventListener('pointerup',e=>{if(!dragging)return;const dx=e.clientX-sx;if(Math.abs(dx)>50)goSlide(carouselIdx+(dx<0?1:-1));dragging=false;setTimeout(()=>carouselPaused=false,2000);});
+  el.addEventListener('pointerleave',()=>{dragging=false;});
+  // auto-advance
+  clearInterval(carouselTimer);
+  carouselTimer = setInterval(()=>{if(!carouselPaused)goSlide(carouselIdx+1);},10000);
+  document.getElementById('countNote').textContent = carouselList.length + ' project' + (carouselList.length!==1?'s':'') + ' shown';
+}
+function goSlide(i){
+  const slides = document.querySelectorAll('.proj-slide');
+  const dots = document.querySelectorAll('.proj-carousel .dot');
+  const n = slides.length;
+  carouselIdx = ((i%n)+n)%n;
+  slides.forEach((s,j)=>s.classList.toggle('active',j===carouselIdx));
+  dots.forEach((d,j)=>d.classList.toggle('active',j===carouselIdx));
+  document.getElementById('carouselCounter').textContent = (carouselIdx+1)+' / '+n;
 }
 renderProjects('All');
 
