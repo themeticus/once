@@ -231,9 +231,30 @@ section{position:relative;z-index:1;padding:clamp(4rem,8vh,7rem) clamp(1.2rem,4v
 .ai-3d{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .ai-3d canvas{opacity:.6}
 
+/* ---- AI stack 3D ---- */
+.ai-stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;min-height:78vh;margin-bottom:clamp(3rem,6vh,5rem)}
+.ai-stage .viz{position:relative;height:clamp(320px,52vh,560px);border:1px solid rgba(244,241,234,.12);background:radial-gradient(ellipse at 50% 45%,rgba(43,74,111,.22),transparent 70%);overflow:hidden}
+.ai-stage .viz canvas{position:absolute;inset:0;width:100%;height:100%}
+.ai-stage .viz .cap{position:absolute;left:1rem;bottom:.9rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.45)}
+.ai-stage .viz .corner{position:absolute;width:12px;height:12px;border:1px solid var(--brass-2);opacity:.5}
+.ai-stage .viz .corner.tl{top:.6rem;left:.6rem;border-right:0;border-bottom:0}
+.ai-stage .viz .corner.tr{top:.6rem;right:.6rem;border-left:0;border-bottom:0}
+.ai-stage .viz .corner.bl{bottom:.6rem;left:.6rem;border-right:0;border-top:0}
+.ai-stage .viz .corner.br{bottom:.6rem;right:.6rem;border-left:0;border-top:0}
+.ai-stage .txt .yr{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-2);margin-bottom:.5rem}
+.ai-stage .txt h3{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:300;margin-bottom:.7rem}
+.ai-stage .txt p{color:rgba(244,241,234,.65);max-width:46ch;font-size:.95rem;margin-bottom:1.1rem}
+.ai-stage .txt .tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.ai-stage .txt .tags span{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-2);border:1px solid rgba(201,168,92,.3);padding:.25rem .7rem;border-radius:2rem}
+.ai-stage:nth-child(even){direction:rtl}
+.ai-stage:nth-child(even) .txt{direction:ltr}
+@media(max-width:860px){.ai-stage{grid-template-columns:1fr}.ai-stage:nth-child(even){direction:ltr}}
+
 /* ---- careers ---- */
-.career-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.4rem}
-.career-card{border:1px solid var(--hair);padding:1.8rem;background:var(--paper-2);transition:.4s var(--ease);position:relative;overflow:hidden}
+.career-swiper{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;scroll-snap-type:x mandatory}
+.career-swiper::-webkit-scrollbar{display:none}
+.career-track{display:flex;gap:1.4rem;width:max-content;padding:.4rem}
+.career-card{border:1px solid var(--hair);padding:1.8rem;background:var(--paper-2);transition:.4s var(--ease);position:relative;overflow:hidden;flex:0 0 clamp(260px,30vw,340px);scroll-snap-align:start}
 .career-card:hover{border-color:var(--brass);transform:translateY(-3px)}
 .career-card .role{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:.4rem}
 .career-card .loc{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:1rem}
@@ -278,6 +299,9 @@ section{position:relative;z-index:1;padding:clamp(4rem,8vh,7rem) clamp(1.2rem,4v
 /* ---- contact ---- */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2rem}
 .office{border-top:2px solid var(--brass);padding-top:1.2rem}
+.office .city-img{aspect-ratio:16/10;overflow:hidden;margin-bottom:1rem;position:relative}
+.office .city-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) contrast(1.05);transition:.6s var(--ease)}
+.office:hover .city-img img{filter:none;transform:scale(1.04)}
 .office h4{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:.8rem}
 .office p{font-size:.88rem;color:var(--ink-soft);line-height:1.8}
 .office .tel{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--ink);margin-top:.6rem}
@@ -328,6 +352,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
   <a href="#top" data-sec="top"><span class="lbl">Top</span><span class="dot"></span></a>
   <a href="#about" data-sec="about"><span class="lbl">Practice</span><span class="dot"></span></a>
   <a href="#team" data-sec="team"><span class="lbl">Team</span><span class="dot"></span></a>
+  <a href="#map" data-sec="map"><span class="lbl">Reach</span><span class="dot"></span></a>
   <a href="#projects" data-sec="projects"><span class="lbl">Work</span><span class="dot"></span></a>
   <a href="#expertise" data-sec="expertise"><span class="lbl">Expertise</span><span class="dot"></span></a>
   <a href="#ai" data-sec="ai"><span class="lbl">AI Strategy</span><span class="dot"></span></a>
@@ -546,7 +571,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
     <div class="kicker rv">05 — The Roadmap</div>
     <h2 class="rv">An AI strategy<br>for <em>2027 → 2032</em>.</h2>
     <p class="lead rv">Sutherland is not waiting for the industry to change. We are integrating sovereign, local artificial intelligence into the engineering workflow — beginning with retrieval-augmented generation that runs on our own hardware, and a durable agent that remembers every project, every decision, every lesson. Six years. One compounding advantage.</p>
-    <div class="ai-timeline" id="aiTimeline"></div>
+    <div id="aiStages"></div>
   </div>
 </section>
 
@@ -556,8 +581,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
     <span class="sec-num">06 —</span>
     <h2 class="sec-title">Join the <em>practice</em>.</h2>
   </div>
-  <div class="career-grid rv" id="careerGrid"></div>
-  <p class="rv" style="margin-top:2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint)">
+  <div class="career-swiper rv" id="careerSwiper">
+    <div class="career-track" id="careerTrack"></div>
+  </div>
+  <p class="rv" style="margin-top:2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);text-align:center">
     Or send your CV to <a href="mailto:careers@sutherlandengineers.com" style="color:var(--brass)">careers@sutherlandengineers.com</a>
   </p>
 </section>
@@ -650,51 +677,49 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* ---- DATA ---- */
 const PROJECTS = [
-  {title:"Indlovu Logistics Park",cat:"Industrial",loc:"Harare, Zimbabwe",disc:"Structural · Civil",year:"2026",img:"https://sutherlandengineers.com/wp-content/uploads/2026-09-02_STRUCTURAL_HERO_COLUMN_GRID_76s.jpg",desc:"Large-scale logistics and industrial development in Harare — full structural and civil engineering scope including foundation design, steel structures, and site drainage."},
-  {title:"Amazon Corporate Offices",cat:"Commercial",loc:"Riverlands, Cape Town",disc:"Structural · Mechanical · Electrical",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-10-Amazon-3.jpg",desc:"Amazon's new Cape Town corporate office campus unifies multiple locations into a cohesive, experience-driven environment. Full multi-disciplinary engineering including structural, HVAC, fire, and electrical systems."},
-  {title:"The Paradigm",cat:"Mixed Use",loc:"Cape Town CBD",disc:"Structural · Civil · Mechanical",year:"2026",img:"https://sutherlandengineers.com/wp-content/uploads/2025-10/The-Paradigm-Oct26_4.jpeg",desc:"Vantage Property and Tiber Construction have broken ground on this mixed-use development in the heart of the Cape Town CBD."},
-  {title:"Oceans Hotel Radisson Blu",cat:"Hotels",loc:"Oceans, Cape Town",disc:"Structural · Mechanical · Fire",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-07/Radisson-Blu-Hotel-Oceans-scaled.jpg",desc:"200-key Radisson Blu Hotel within the Oceans mixed-use development — full multi-disciplinary engineering."},
-  {title:"Oceans Mall",cat:"Retail",loc:"Oceans, Cape Town",disc:"Structural · Civil",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-07/Oceans-Mall.jpg",desc:"Retail component of the Oceans mixed-use development — structural and civil engineering for the retail mall."},
-  {title:"Oceans North Tower Residence",cat:"Apartments",loc:"Oceans, Cape Town",disc:"Structural",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-07/IMG-20250728-WA0003.jpg",desc:"Residential high-rise tower within the Oceans mixed-use development — structural engineering."},
-  {title:"JT Ross Developments",cat:"Commercial",loc:"Cape Town",disc:"Structural · Civil",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-07/DSC09787-Panorama-crop-1-scaled.jpg",desc:"Commercial development by JT Ross — full engineering consultancy."},
-  {title:"Willowvale Warehouse",cat:"Industrial",loc:"Harare, Zimbabwe",disc:"Structural",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-07/Harare-Warehouse-2-scaled.jpg",desc:"Industrial warehouse development in Harare — structural engineering."},
-  {title:"Iron Man House",cat:"Homes",loc:"Pengilly, Cape Town",disc:"Structural",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-07/House-Pengilly-6-1-scaled.jpeg",desc:"Luxury private residence — structural engineering design."},
-  {title:"Arterial Industrial Estate",cat:"Industrial",loc:"Gqeberha",disc:"Structural · Civil",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-05/Arterial-Industrial-Estate-Phase-2.jpg",desc:"Phase 2 industrial estate development — structural and civil engineering."},
-  {title:"Hesto Harness",cat:"Industrial",loc:"KwaZulu-Natal",disc:"Structural",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08-2021-06-25_0710-7-scaled.jpg",desc:"Industrial facility for Hesto Harness — structural engineering."},
-  {title:"British American Tobacco",cat:"Industrial",loc:"KwaZulu-Natal",disc:"Structural · Mechanical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/BAT-web-2.jpg",desc:"Industrial facility for BAT — structural and mechanical engineering."},
-  {title:"Stanbic IBTC Head Office",cat:"Commercial",loc:"Lagos, Nigeria",disc:"Structural · Façade",year:"2024",img:"https://sutherlandengineers.com/wp-content/uploads/2024-09/Satanbic-2024-7-2-scaled.jpg",desc:"Head office building for corporate bank — award-winning structural and façade engineering. Africa Property Investment Award: Best Commercial Office."},
-  {title:"ENEO @ Tatu Central",cat:"Mixed Use",loc:"Nairobi, Kenya",disc:"Structural · Civil · Mechanical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-02/IMG_1486-scaled.jpg",desc:"Mixed-use development in Tatu City, Nairobi — exemplifies a bold vision for a modern African city. Best Mixed-Use Development award."},
-  {title:"Verde Hotel",cat:"Hotels",loc:"South Africa",disc:"Structural · Mechanical",year:"2024",img:"https://sutherlandengineers.com/wp-content/uploads/2024-02/DJI_0022-1-scaled.jpg",desc:"Hotel development — full multi-disciplinary engineering including aerial site analysis."},
-  {title:"Apex Studios",cat:"Apartments",loc:"Stellenbosch",disc:"Structural",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-12/3.-Elegant-geometries-and-vibrant-material-palette-e1702543175461.jpg",desc:"Student residential development — SAPOA award winner for Best Residential Development."},
-  {title:"Irene Village Mall",cat:"Retail",loc:"Centurion",disc:"Structural · Civil",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-12/87913431-e1701933867317.jpg",desc:"Retail mall development — structural and civil engineering."},
-  {title:"Sable Park",cat:"Mixed Use",loc:"Somerset West",disc:"Structural · Civil",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-07/dhk_SablePark-11-scaled-e1701931322399.jpg",desc:"Mixed-use development — structural and civil engineering."},
-  {title:"Hilton Garden Inn",cat:"Hotels",loc:"Swaziland",disc:"Structural · Mechanical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-07/IMG_3971-scaled.jpg",desc:"124-key hotel — first Hilton branded property in Swaziland. Full multi-disciplinary engineering."},
-  {title:"NOC Head Quarters",cat:"Commercial",loc:"Addis Ababa, Ethiopia",disc:"Structural · Façade",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-07/Finished-images-scaled.jpg",desc:"20,000m² commercial office building in the heart of Addis Ababa — National Oil Company headquarters."},
-  {title:"Nedbank Namibia Campus",cat:"Commercial",loc:"Windhoek, Namibia",disc:"Structural · Mechanical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-07/20211125_083412_resized.jpg",desc:"Ten-storey head office project in Namibia — structural and mechanical engineering."},
-  {title:"I&M Bank",cat:"Commercial",loc:"Nairobi, Kenya",disc:"Structural · Façade · Electrical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-07/0-scaled.jpg",desc:"Iconic executive office development featuring the largest Building Integrated Photo Voltaic installation on the African continent."},
-  {title:"Cartrack Head Office",cat:"Commercial",loc:"Midrand",disc:"Structural · Mechanical · Electrical",year:"2024",img:"https://sutherlandengineers.com/wp-content/uploads/2023-03/cartrack-2024_3951-scaled-e1728293360916.jpg",desc:"Corporate head office — full multi-disciplinary engineering."},
-  {title:"14 Dock Road",cat:"Commercial",loc:"V&A Waterfront, Cape Town",disc:"Structural · Façade",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-02/WhatsApp-Image-2023-09-27-at-15.18.05_d92475e6-e1728028417196.jpg",desc:"Commercial building at 14 Dock Road forming part of the Canal District at Cape Town's V&A Waterfront."},
-  {title:"The Rubik",cat:"Commercial",loc:"Cape Town CBD",disc:"Structural · Façade",year:"2024",img:"https://sutherlandengineers.com/wp-content/uploads/2024-12/The-Rubic-202406.jpg",desc:"Elegant 27-storey tower in the heart of the Cape Town CBD — structural and façade engineering."},
-  {title:"Hiline Medical",cat:"Medical",loc:"Western Cape",disc:"Structural · Mechanical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/07-Hiline-Medical.jpg",desc:"Medical facility — structural and mechanical engineering."},
-  {title:"Centrepoint",cat:"Retail",loc:"Somerset West",disc:"Structural · Civil",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-07/112-Centre-Point-scaled-e1695197548408.jpg",desc:"Retail centre development — structural and civil engineering."},
-  {title:"Innovation Hub",cat:"Commercial",loc:"Botswana",disc:"Structural · Façade",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-07/Picture2.jpg",desc:"Commercial development in Botswana featuring a futuristic façade."},
-  {title:"Massmart Meat Park",cat:"Industrial",loc:"South Africa",disc:"Structural · Mechanical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/MassMart-4.jpg",desc:"Industrial meat processing facility — structural and mechanical engineering."},
-  {title:"Builders Warehouse",cat:"Retail",loc:"South Africa",disc:"Structural",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/IMG_3031.jpg",desc:"Retail warehouse development — structural engineering."},
-  {title:"Three Arts Village",cat:"Mixed Use",loc:"Cape Town",disc:"Structural · Civil",year:"2024",img:"https://sutherlandengineers.com/wp-content/uploads/2024-04/0FF4B88A-CB80-4320-909D-475697E49152-e1712565246196.webp",desc:"Mixed-use arts development — structural and civil engineering."},
-  {title:"THE ONE",cat:"Apartments",loc:"Stellenbosch",disc:"Structural",year:"2024",img:"https://sutherlandengineers.com/wp-content/uploads/2024-11/the-One-Dec-2024.jpg",desc:"Student accommodation conceptualised as an urban intervention — SAPOA Best Residential Development award."},
-  {title:"ONE26 ON M",cat:"Apartments",loc:"Sea Point, Cape Town",disc:"Structural",year:"2024",img:"https://sutherlandengineers.com/wp-content/uploads/2024-12/Architect-and-Builder-May-Jun-2024.jpg",desc:"Created in the spirit of minimal and sustainable living — residential tower."},
-  {title:"Nine Palms",cat:"Apartments",loc:"Century City",disc:"Structural",year:"2024",img:"https://sutherlandengineers.com/wp-content/uploads/2024-12/Nine-Palms-1.jpg",desc:"Apartment development on the edge of Ratanga Park in Century City, Cape Town."},
-  {title:"Oceans Mixed-Use Development",cat:"Mixed Use",loc:"Oceans, Cape Town",disc:"Structural · Civil · Mechanical",year:"2022",img:"https://sutherlandengineers.com/wp-content/uploads/2022-11/IMG-20240613-WA0021-e1727769770554.jpg",desc:"Large-scale mixed-use development — SAPOA award winner."},
-  {title:"TWP",cat:"Commercial",loc:"South Africa",disc:"Structural · Mechanical",year:"2024",img:"https://sutherlandengineers.com/wp-content/uploads/2024-10/WorleyParsons-9-1.jpg",desc:"Commercial office development — structural and mechanical engineering."},
-  {title:"Truworths",cat:"Retail",loc:"South Africa",disc:"Structural",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/Picture1.png",desc:"Retail development — structural engineering."},
-  {title:"Planet Fitness",cat:"Commercial",loc:"South Africa",disc:"Structural · Mechanical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/planet-fitness-web-1.jpg",desc:"Fitness centre development — structural and mechanical engineering."},
-  {title:"Alplas Samson",cat:"Industrial",loc:"South Africa",disc:"Structural",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/Picture6.png",desc:"Industrial facility — structural engineering."},
-  {title:"ND Engineering",cat:"Industrial",loc:"South Africa",disc:"Structural",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/ND-Engineering-053.jpg",desc:"Industrial engineering facility — structural design."},
-  {title:"MMI Call Centre",cat:"Commercial",loc:"South Africa",disc:"Structural · Mechanical · Electrical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/Photo-2017-10-30-15-15-45-scaled.jpg",desc:"Call centre development — full multi-disciplinary engineering."},
-  {title:"190 Barbara Road",cat:"Commercial",loc:"Fourways",disc:"Structural · Mechanical",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/DSC_1782.jpg",desc:"Commercial office park — structural and mechanical engineering."},
-  {title:"Unitrade Warehouse",cat:"Industrial",loc:"South Africa",disc:"Structural",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-07/Unitrade-WH2-scaled.jpg",desc:"Warehouse development — structural engineering."},
-  {title:"THREE43ONB",cat:"Apartments",loc:"Cape Town",disc:"Structural",year:"2025",img:"https://sutherlandengineers.com/wp-content/uploads/2025-03/WhatsApp-Image-2025-03-06-at-10.13.14_e1e6d827-e1744627788937.jpg",desc:"Residential development — structural engineering."},
-  {title:"Milner Road",cat:"Homes",loc:"Cape Town",disc:"Structural",year:"2023",img:"https://sutherlandengineers.com/wp-content/uploads/2023-08/IMGP0808-scaled.jpg",desc:"Private residence — structural engineering design."}
+  {t:"Indlovu Logistics Park",cat:"Civil",disc:"Civil \u00b7 Electrical \u00b7 Fire",img:"https://sutherlandengineers.com/wp-content/uploads/2026/09/02_STRUCTURAL_HERO_COLUMN_GRID_76s.jpg",ex:"38,600 m\u00b2 Modern Logistics Park in Montague Gardens, Cape Town"},
+  {t:"Amazon Corporate Offices",cat:"Commercial Offices",disc:"Commercial Offices \u00b7 Electrical \u00b7 Fire",img:"https://sutherlandengineers.com/wp-content/uploads/2025/10/Amazon-3.jpg",ex:"45,000m\u00b2 of AAA grade fit out and infrastructure associated with Phase 2A office fit out."},
+  {t:"The Paradigm",cat:"Apartments",disc:"Apartments \u00b7 Civil \u00b7 Facades",img:"https://sutherlandengineers.com/wp-content/uploads/2025/10/The-Paradigm-Oct26_4.jpeg",ex:"Premium mixed-use residential development with 243 apartments."},
+  {t:"Oceans Hotel Radisson Blu",cat:"Civil",disc:"Civil \u00b7 Facades \u00b7 Hotels",img:"https://sutherlandengineers.com/wp-content/uploads/2025/07/Radisson-Blu-Hotel-Oceans-scaled.jpg",ex:"200-Key Radisson Blu Hotel."},
+  {t:"Oceans Mall",cat:"Civil",disc:"Civil \u00b7 Facades \u00b7 Retail",img:"https://sutherlandengineers.com/wp-content/uploads/2025/07/Oceans-Mall.jpg",ex:"30,000m\u00b2 High-end retail component inside the Oceans Mixed-Use Development."},
+  {t:"Oceans North Tower Residence",cat:"Apartments",disc:"Apartments \u00b7 Civil \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2025/07/IMG-20250728-WA0003.jpg",ex:"616 Residential Apartments inside the Oceans Mixed-Use Development."},
+  {t:"JT Ross Developments",cat:"Civil",disc:"Civil \u00b7 Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2025/07/DSC09787-Panorama-crop-1-scaled.jpg",ex:"Over 400,000m\u00b2 of industrial buildings constructed since 2012."},
+  {t:"Willowvale Warehouse",cat:"Industrial",disc:"Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2025/07/Harare-Warehouse-2-scaled.jpg",ex:"28,000m\u00b2 warehouse."},
+  {t:"Iron Man House",cat:"Civil",disc:"Civil \u00b7 Homes \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2025/07/House-Pengilly-6-1-scaled.jpeg",ex:"The Iron Man House, Clifton, located on the Atlantic Seaboard."},
+  {t:"Arterial Industrial Estate",cat:"Civil",disc:"Civil \u00b7 Electrical \u00b7 Fire",img:"https://sutherlandengineers.com/wp-content/uploads/2025/05/Arterial-Industrial-Estate-Phase-2.jpg",ex:"Two 19,000m\u00b2 Industrial warehouses with offices."},
+  {t:"Hesto Harness",cat:"Civil",disc:"Civil \u00b7 Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/2021-06-25_0710-7-scaled.jpg",ex:"Automotive processing facility."},
+  {t:"ND Engineering",cat:"Industrial",disc:"Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/ND-Engineering-053.jpg",ex:"Heavy engineering building with eight twenty-ton gantry cranes."},
+  {t:"British American Tobacco",cat:"Civil",disc:"Civil \u00b7 Electrical \u00b7 Fire",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/BAT-web-2.jpg",ex:"12,000m\u00b2 Warehouse and Office Building."},
+  {t:"Milner Road",cat:"Civil",disc:"Civil \u00b7 Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/IMGP0808-scaled.jpg",ex:"Industrial warehouse and offices."},
+  {t:"MMI Call Centre",cat:"Civil",disc:"Civil \u00b7 Commercial Offices \u00b7 Industrial",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/Photo-2017-10-30-15-15-45-scaled.jpg",ex:"Call centre with basement parking."},
+  {t:"190 Barbara Road",cat:"Civil",disc:"Civil \u00b7 Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/DSC_1782.jpg",ex:"13,000m\u00b2 Warehouse facility."},
+  {t:"Unitrade Warehouse",cat:"Civil",disc:"Civil \u00b7 Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2025/07/Unitrade-WH2-scaled.jpg",ex:"7,000m\u00b2 Automotive processing facility."},
+  {t:"THREE43ONB",cat:"Apartments",disc:"Apartments \u00b7 Civil \u00b7 Electrical",img:"https://sutherlandengineers.com/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-06-at-10.13.14_e1e6d827-e1744627788937.jpg",ex:"Blok\u2019s 15th multi-residential apartments in the heart of Sea Point."},
+  {t:"THE ONE",cat:"Apartments",disc:"Apartments \u00b7 Electrical \u00b7 Electronic",img:"https://sutherlandengineers.com/wp-content/uploads/2024/11/the-One-Dec-2024.jpg",ex:"World-class Student Accommodation in the heart of the Winelands."},
+  {t:"Oceans Mixed-Use Development",cat:"Civil",disc:"Civil \u00b7 Facades \u00b7 Mixed Use",img:"https://sutherlandengineers.com/wp-content/uploads/2022/11/IMG-20240613-WA0021-e1727769770554.jpg",ex:"The Oceans Umhlanga mix-use development consist of 3 high-rise towers, high end retail centre, 4 level deep semi-basement, and multi-storey parking structure, that stretchers across a 44,500m\u00b2 site in the heart of Umhlanga, Durban."},
+  {t:"THE RUBIK",cat:"Facades",disc:"Facades \u00b7 Mixed Use",img:"https://sutherlandengineers.com/wp-content/uploads/2024/12/The-Rubic-202406.jpg",ex:"Mixed-Use development in the Cape Town CBD."},
+  {t:"ENEO AT TATU CENTRAL",cat:"Civil",disc:"Civil \u00b7 Commercial Offices \u00b7 Facades",img:"https://sutherlandengineers.com/wp-content/uploads/2023/02/IMG_1486-scaled.jpg",ex:"26,500m\u00b2 Purpose-built commercial office development."},
+  {t:"STANBIC IBTC HEAD OFFICE",cat:"Commercial Offices",disc:"Commercial Offices \u00b7 Facades \u00b7 Sub-Saharan Africa",img:"https://sutherlandengineers.com/wp-content/uploads/2024/09/Satanbic-2024-7-2-scaled.jpg",ex:"Head office building for corporate bank."},
+  {t:"Three Arts Village",cat:"Civil",disc:"Civil \u00b7 Retail \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2024/04/0FF4B88A-CB80-4320-909D-475697E49152-e1712565246196.webp",ex:"Redevelopment of the iconic Three Arts Theatre into a Retail Convenience Centre."},
+  {t:"Verde Hotel",cat:"Civil",disc:"Civil \u00b7 Electrical \u00b7 Electronic",img:"https://sutherlandengineers.com/wp-content/uploads/2024/02/DJI_0022-1-scaled.jpg",ex:"132-Key Hotel and theme park development in Zanzibar, Tanzania."},
+  {t:"Apex Studios",cat:"Apartments",disc:"Apartments \u00b7 Civil \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2023/12/3.-Elegant-geometries-and-vibrant-material-palette-e1702543175461.jpg",ex:"Refurbishment of an existing heritage building, and development of a new 13 storey student accommodation complex on semi basement."},
+  {t:"Irene Village Mall",cat:"Civil",disc:"Civil \u00b7 Mechanical \u00b7 Retail",img:"https://sutherlandengineers.com/wp-content/uploads/2023/12/87913431-e1701933867317.jpg",ex:"Irene Village Mall was conceptualised as a \u2018village-street\u2019 retail theme comprising a total floor area of 44,000m\u00b2 of which 30,000m\u00b2 are dedicated to retail space."},
+  {t:"Sable Park",cat:"Commercial Offices",disc:"Commercial Offices \u00b7 Facades",img:"https://sutherlandengineers.com/wp-content/uploads/2023/07/dhk_SablePark-11-scaled-e1701931322399.jpg",ex:"Sable Park is a commercial office development located in the Bridgeways Precinct within Century City.\u00a0 The iconic building form comprises multiple shifting blocks of contrasting and complimentary facade elements."},
+  {t:"Hilton Garden Inn",cat:"Facades",disc:"Facades \u00b7 Hotels \u00b7 Sub-Saharan Africa",img:"https://sutherlandengineers.com/wp-content/uploads/2023/07/IMG_3971-scaled.jpg",ex:"124-Key hotel to be the first Hilton branded property in Swaziland."},
+  {t:"TWP",cat:"Civil",disc:"Civil \u00b7 Commercial Offices \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2024/10/WorleyParsons-9-1.jpg",ex:"30,000m\u00b2 Commercial Head Office."},
+  {t:"Builders Warehouse",cat:"Civil",disc:"Civil \u00b7 Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/IMG_3031.jpg",ex:"Warehouse and showroom facility."},
+  {t:"Truworths",cat:"Civil",disc:"Civil \u00b7 Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/Picture1.png",ex:"Truworths Distribution Centre with a clear height of 12.5m."},
+  {t:"Alplas Samson",cat:"Civil",disc:"Civil \u00b7 Industrial \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/Picture6.png",ex:"Alplas Samson is a two-level warehouse facility."},
+  {t:"Planet Fitness",cat:"Civil",disc:"Civil \u00b7 Electrical \u00b7 Fire",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/planet-fitness-web-1.jpg",ex:"Gymnasium situated inside Brackengate Industrial Park."},
+  {t:"Massmart Meat Park",cat:"Electrical",disc:"Electrical",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/MassMart-4.jpg",ex:"7,500m\u00b2 Meat processing plant and cold room for Massmart."},
+  {t:"NOC Head Quarters",cat:"Commercial Offices",disc:"Commercial Offices \u00b7 Facades \u00b7 Sub-Saharan Africa",img:"https://sutherlandengineers.com/wp-content/uploads/2023/07/Finished-images-scaled.jpg",ex:"The National Oil Company Head Quarters (NOC) is a 20,000m\u00b2 commercial office building in the heart of Addis Ababa."},
+  {t:"Hiline Medical",cat:"Civil",disc:"Civil \u00b7 Fire \u00b7 HVAC",img:"https://sutherlandengineers.com/wp-content/uploads/2023/08/07-Hiline-Medical.jpg",ex:"Pharmaceutical manufacturing facility."},
+  {t:"Centrepoint",cat:"Apartments",disc:"Apartments \u00b7 Civil \u00b7 Mechanical",img:"https://sutherlandengineers.com/wp-content/uploads/2023/07/112-Centre-Point-scaled-e1695197548408.jpg",ex:"Mixed-use building comprising of a shopping mall, residential apartments and basement parking."},
+  {t:"Nedbank Namibia Campus",cat:"Commercial Offices",disc:"Commercial Offices \u00b7 Facades \u00b7 Sub-Saharan Africa",img:"https://sutherlandengineers.com/wp-content/uploads/2023/07/20211125_083412_resized.jpg",ex:"Ten-storey head office project in Namibia."},
+  {t:"I&M Bank",cat:"Commercial Offices",disc:"Commercial Offices \u00b7 Facades \u00b7 Sub-Saharan Africa",img:"https://sutherlandengineers.com/wp-content/uploads/2023/07/0-scaled.jpg",ex:"Iconic executive office development featuring the largest Building Integrated Photo Voltaic Installation on the African continent."},
+  {t:"Innovation Hub",cat:"Commercial Offices",disc:"Commercial Offices \u00b7 Facades \u00b7 Sub-Saharan Africa",img:"https://sutherlandengineers.com/wp-content/uploads/2023/07/Picture2.jpg",ex:"Commercial development in Botswana featuring a futuristing facade."},
+  {t:"Cartrack Head Office",cat:"Civil",disc:"Civil \u00b7 Commercial Offices \u00b7 Structural",img:"https://sutherlandengineers.com/wp-content/uploads/2023/03/cartrack-2024_3951-scaled-e1728293360916.jpg",ex:"Five-level commercial office building with a three-level basement."},
+  {t:"14 Dock Road",cat:"Civil",disc:"Civil \u00b7 Commercial Offices \u00b7 Facades",img:"https://sutherlandengineers.com/wp-content/uploads/2023/02/WhatsApp-Image-2023-09-27-at-15.18.05_d92475e6-e1728028417196.jpg",ex:"8,000m\u00b2 Commercial office block with a super basement."}
 ];
 
 const EXPERTISE = [
@@ -711,36 +736,43 @@ const EXPERTISE = [
 ];
 
 const AI_STEPS = [
-  {year:"2027",label:"Foundation",title:"Local Sovereign RAG",desc:"Deploy retrieval-augmented generation on local, sovereign hardware. Every standard, every specification, every past project — indexed and queryable, never leaving the building. No per-token bills. No cloud dependency. No data leaving South African soil.",tags:["Sovereign Compute","Local LLM","Vector Index"]},
-  {year:"2028",label:"Memory",title:"Durable Agent",desc:"A persistent engineering agent that survives across sessions — carrying institutional memory forward. It learns our methods, our clients, our corrections. The engineer's assistant becomes a member of the team, not a tool you reopen each morning.",tags:["Durable Persistence","Agent Memory","Autonomy"]},
-  {year:"2029",label:"Integration",title:"BIM ↔ Intelligence",desc:"Wire the agent into the BIM pipeline. Clash detection, code compliance, and spec verification run continuously — the model checks itself against the corpus of our own accumulated knowledge before a human ever opens the file.",tags:["BIM Pipeline","Auto-QA","Code Check"]},
-  {year:"2030",label:"Scale",title:"Multi-Office Cognition",desc:"One shared knowledge plane across Cape Town, Johannesburg, Durban and Nairobi. A structural solution in Lagos informs a mechanical design in Addis Ababa. The practice thinks as one, across borders and disciplines.",tags:["Shared Knowledge","Cross-Office","Sync"]},
-  {year:"2031",label:"External",title:"Client-Facing Intelligence",desc:"Expose the intelligence layer to clients. Project status, engineering queries, design rationale — queryable in natural language by the client's own team. The practice's brain becomes a service, not a secret.",tags:["Client Portal","NL Query","Transparency"]},
-  {year:"2032",label:"Moat",title:"The House Mind",desc:"Six years of compounding. The accumulated corpus, the trained agent, the integrated pipeline — a cognitive asset no competitor can replicate by buying a chatbot. Sutherland doesn't use AI. Sutherland *is* AI — in the engineering sense. Optimal, by design.",tags:["Compounding","Moat","House Mind"]}
+  {year:"2027",label:"Foundation",title:"Local Sovereign RAG",desc:"Deploy retrieval-augmented generation on local, sovereign hardware. Every standard, every specification, every past project — indexed and queryable, never leaving the building. No per-token bills. No cloud dependency. No data leaving South African soil.",tags:["Sovereign Compute","Local LLM","Vector Index"],viz:"rag"},
+  {year:"2028",label:"Memory",title:"Durable Agent",desc:"A persistent engineering agent that survives across sessions — carrying institutional memory forward. It learns our methods, our clients, our corrections. The engineer's assistant becomes a member of the team, not a tool you reopen each morning.",tags:["Durable Persistence","Agent Memory","Autonomy"],viz:"agent"},
+  {year:"2029",label:"Integration",title:"BIM ↔ Intelligence",desc:"Wire the agent into the BIM pipeline. Clash detection, code compliance, and spec verification run continuously — the model checks itself against the corpus of our own accumulated knowledge before a human ever opens the file.",tags:["BIM Pipeline","Auto-QA","Code Check"],viz:"bim"},
+  {year:"2030",label:"Scale",title:"Multi-Office Cognition",desc:"One shared knowledge plane across Cape Town, Johannesburg, Durban and Nairobi. A structural solution in Lagos informs a mechanical design in Addis Ababa. The practice thinks as one, across borders and disciplines.",tags:["Shared Knowledge","Cross-Office","Sync"],viz:"mesh"},
+  {year:"2031",label:"External",title:"Client-Facing Intelligence",desc:"Expose the intelligence layer to clients. Project status, engineering queries, design rationale — queryable in natural language by the client's own team. The practice's brain becomes a service, not a secret.",tags:["Client Portal","NL Query","Transparency"],viz:"portal"},
+  {year:"2032",label:"Moat",title:"The House Mind",desc:"Six years of compounding. The accumulated corpus, the trained agent, the integrated pipeline — a cognitive asset no competitor can replicate by buying a chatbot. Sutherland doesn't use AI. Sutherland is AI — in the engineering sense. Optimal, by design.",tags:["Compounding","Moat","House Mind"],viz:"mind"}
 ];
 
 const CAREERS = [
   {role:"Structural Engineer",loc:"Cape Town / Johannesburg",desc:"5+ years post-degree experience. Reinforced concrete and steel design. ECSA registration preferred.",email:"careers@sutherlandengineers.com"},
   {role:"Mechanical Engineer (HVAC)",loc:"Cape Town",desc:"Energy modelling, chilled water systems, VAV design. 3–7 years experience.",email:"careers@sutherlandengineers.com"},
-  {role:"BIM Coordinator",loc:"Any office",desc:"Revit, Navisworks, clash detection. 2+ years in a consulting environment. Degree in engineering or architecture.",email:"careers@sutherlandengineers.com"}
+  {role:"BIM Coordinator",loc:"Any office",desc:"Revit, Navisworks, clash detection. 2+ years in a consulting environment. Degree in engineering or architecture.",email:"careers@sutherlandengineers.com"},
+  {role:"Civil Engineer",loc:"Johannesburg / Durban",desc:"Roads, stormwater, earthworks and site drainage. 3+ years consulting experience.",email:"careers@sutherlandengineers.com"},
+  {role:"Façade Engineer",loc:"Cape Town",desc:"Curtain wall design, thermal performance, envelope engineering. ECSA registration preferred.",email:"careers@sutherlandengineers.com"},
+  {role:"Electrical Engineer",loc:"Johannesburg",desc:"Power distribution, lightning protection, extra-low services. 3+ years experience.",email:"careers@sutherlandengineers.com"},
+  {role:"Fire Engineer",loc:"Any office",desc:"Suppression, detection and evacuation systems. SANS 10400 / NFPA familiarity.",email:"careers@sutherlandengineers.com"},
+  {role:"Graduate Engineer",loc:"All offices",desc:"BEng / BSc Eng graduate. Rotational programme across disciplines. ECSA provisional registration supported.",email:"careers@sutherlandengineers.com"}
 ];
 
 const OFFICES = [
-  {city:"Cape Town",addr:["2A Nautica Building","The Water Club","Beach Road","Granger Bay","8005"],tel:"+27 21 425 0065",email:"office@sutherlandengineers.com"},
-  {city:"Johannesburg",addr:["Ground Floor","25 Rudd Road","Illovo","2193"],tel:"+27 11 268 1412",email:"office@sutherlandengineers.com"},
-  {city:"Durban",addr:["Suite 101","Ridgeside Office Park","77 Richefond Circle","Umhlanga Ridge","4319"],tel:"+27 31 566 3435",email:"office@sutherlandengineers.com"},
-  {city:"Nairobi",addr:["P O Box 856-00606","Nairobi"],tel:"+254 735 060 982",email:"kenya@sutherlandengineers.com"}
+  {city:"Cape Town",addr:["2A Nautica Building","The Water Club","Beach Road","Granger Bay","8005"],tel:"+27 21 425 0065",email:"office@sutherlandengineers.com",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/CapeTown_CityHall.jpg/1920px-CapeTown_CityHall.jpg"},
+  {city:"Johannesburg",addr:["Ground Floor","25 Rudd Road","Illovo","2193"],tel:"+27 11 268 1412",email:"office@sutherlandengineers.com",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Johannesburg-city-skyline-night.jpg/1920px-Johannesburg-city-skyline-night.jpg"},
+  {city:"Durban",addr:["Suite 101","Ridgeside Office Park","77 Richefond Circle","Umhlanga Ridge","4319"],tel:"+27 31 566 3435",email:"office@sutherlandengineers.com",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Durban_Central.jpg/1920px-Durban_Central.jpg"},
+  {city:"Nairobi",addr:["P O Box 856-00606","Nairobi"],tel:"+254 735 060 982",email:"kenya@sutherlandengineers.com",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Nairobi%2C_view_from_KICC.JPG/1920px-Nairobi%2C_view_from_KICC.JPG"}
 ];
 
-const DISPATCH = [
-  {tag:"Project Feature",title:"The One — Student Housing as Urban Intervention",desc:"Conceptualised not only to provide student accommodation but to act as an urban intervention that would redefine the Stellenbosch edge.",img:"https://sutherlandengineers.com/wp-content/uploads/2025-08/Architect-and-Builder-Jul-Aug-2025_Page_02.jpg"},
-  {tag:"Project Feature",title:"Eneo at Tatu Central — A Modern African City",desc:"A mixed-use development in Nairobi that exemplifies a bold vision for a modern African city.",img:"https://sutherlandengineers.com/wp-content/uploads/2025-06/AMAZON-CORPORATE-OFFICE.jpg"},
-  {tag:"Project Feature",title:"Amazon Corporate Office — Riverlands, Cape Town",desc:"Amazon's new Cape Town corporate office campus unifies multiple locations into a cohesive, experience-driven environment.",img:"https://sutherlandengineers.com/wp-content/uploads/2025-05/AMAZON-CORPORATE-OFFICE.jpg"},
-  {tag:"Project Feature",title:"The Rubik — 27 Storeys in the CBD",desc:"An elegant 27-storey tower located in the heart of the Cape Town CBD. The building combines residential and office spaces.",img:"https://sutherlandengineers.com/wp-content/uploads/2024-12/The-Rubic-202406.jpg"},
-  {tag:"Award",title:"SAPOA Innovative Excellence Awards 2026",desc:"South African Reserve Bank Head Office Campus — Best Overall, Best Commercial, Best Refurbishment. NinetyOne — Best Interior.",img:""},
-  {tag:"Award",title:"SAPOA Property Awards 2025",desc:"Amazon Corporate Head Office — Best Commercial Office, Best Interior, Best Sustainable. The One — Best Residential. Constantia Life Great Oaks — Best Other.",img:""},
-  {tag:"Social Responsibility",title:"St. Vincent RC Primary — Pro Bono Engineering",desc:"Sutherland provided financial and pro bono engineering support towards the construction at St. Vincent RC Primary School.",img:""},
-  {tag:"Social Responsibility",title:"Go For Gold — Preparing Youth for Engineering",desc:"Go for Gold's mission is to prepare financially disadvantaged learners for a successful career in the built environment.",img:""}
+const FIELD = [
+  {t:"The One",date:"2025-08-19",tag:"News",img:"https://sutherlandengineers.com/wp-content/uploads/2025/08/Architect-and-Builder-Jul-Aug-2025_Page_02.jpg",ex:"The One was conceptualised not only to provide student accommodation but also to act an an urban intervention that would catalyse urban renewal in the area."},
+  {t:"Eneo at Tatu Central",date:"2025-06-23",tag:"News",img:"https://sutherlandengineers.com/wp-content/uploads/2025/06/AMAZON-CORPORATE-OFFICE.jpg",ex:"Eneo at Tatu City in Nairobi is a mixed-use development that exemplifies a bold vision for a modern African City."},
+  {t:"Amazon Corporate Office",date:"2025-05-27",tag:"News",img:"https://sutherlandengineers.com/wp-content/uploads/2025/05/AMAZON-CORPORATE-OFFICE.jpg",ex:"Amazon\u2019s new Cape Town corporate office campus unifies multiple locations into a cohesive, experience-driven environment."},
+  {t:"14 Dock Road, Canal District \u2013 V&A Waterfront",date:"2024-12-04",tag:"News",img:"https://sutherlandengineers.com/wp-content/uploads/2023/02/WhatsApp-Image-2023-09-27-at-15.18.05_d92475e6-e1728028417196.jpg",ex:"The commercial building at 14 Dock Road forms part of the Canal District at Cape Town\u2019s V&A Waterfront."},
+  {t:"The Rubik, Cape Town CBD",date:"2024-12-04",tag:"News",img:"https://sutherlandengineers.com/wp-content/uploads/2024/12/The-Rubic-202406.jpg",ex:"The Rubic is an elegant 27-storey tower located in the heart of the Cape Town CBD.\u00a0 The building comprises retail, commercial and residential accommodation on an 821m\u00b2 site which straddles the city\u2019s financial and herita"},
+  {t:"ONE26 ON M, Sea Point",date:"2024-12-04",tag:"News",img:"https://sutherlandengineers.com/wp-content/uploads/2024/12/Architect-and-Builder-May-Jun-2024.jpg",ex:"Created in the spirit of minimal and sustainable living and aligned with the global trend of living big by going small, the design of 0NE26 0N M encourages\na break away from standard ideas of arranging space."},
+  {t:"Nine Palms, Century City",date:"2024-12-04",tag:"News",img:"https://sutherlandengineers.com/wp-content/uploads/2024/12/Nine-Palms-1.jpg",ex:"Nine Palms is an apartment development on the edge of Ratanga Park in Century City, Cape Town."},
+  {t:"The Paradigm, Cape Town",date:"2024-11-27",tag:"News",img:"https://sutherlandengineers.com/wp-content/uploads/2024/11/Screenshot-2024-11-25-143552.png",ex:"Vantage Property and Tiber Construction have broken ground on this mixed-use development in the heart of the Cape Town CBD \u2013 November 2024"},
+  {t:"DSK Stem Centre, Cape Town",date:"2024-11-26",tag:"News",img:"https://sutherlandengineers.com/wp-content/uploads/2024/11/German-School-Photo-Cape-Town-.png",ex:"The German International School of Cape Town (DSK) wanted the building to be technologically enabled with futureproofing and flexibility in mind.\nOver the past 60 years, the German International School of Cape Town has g"},
+  {t:"St. Vincent RC Primary",date:"2023-07-05",tag:"Social Responsibility",img:"https://sutherlandengineers.com/wp-content/uploads/2023/07/Picture6.png",ex:"Sutherland provided financial and pro bono engineering support towards the construction at St. Vincent RC Primary School, Koelenhof."}
 ];
 
 /* ---- RENDER PROJECTS ---- */
@@ -766,14 +798,12 @@ function renderProjects(filter){
   list.forEach((p,i)=>{
     const d = document.createElement('div');
     d.className = 'proj';
-    d.dataset.idx = PROJECTS.indexOf(p);
     const bg = p.img ?
       `<div class="img" style="background-image:url('${p.img}')"></div>` :
       `<div class="fallback"><svg viewBox="0 0 40 40" fill="none"><rect x="2" y="2" width="36" height="36" stroke="currentColor" stroke-width="1"/><path d="M20 8 L12 32 M20 8 L28 32 M14 24 H26" stroke="currentColor" stroke-width="1.5"/></svg></div>`;
     d.innerHTML = bg +
-      `<span class="coord">33°55′S 18°25′E</span>` +
       `<span class="num">${String(i+1).padStart(2,'0')}</span>` +
-      `<div class="info"><h4>${p.title}</h4><div class="meta">${p.disc} · ${p.loc}</div></div>`;
+      `<div class="info"><h4>${p.t}</h4><div class="meta">${p.disc}</div></div>`;
     d.onclick = ()=>openProject(PROJECTS.indexOf(p));
     grid.appendChild(d);
   });
@@ -788,14 +818,14 @@ function openProject(idx){
   const p = PROJECTS[idx];
   const det = document.getElementById('pdetail');
   document.getElementById('pdKicker').textContent = p.disc;
-  document.getElementById('pdTitle').textContent = p.title;
+  document.getElementById('pdTitle').textContent = p.t;
   document.getElementById('pdBg').style.backgroundImage = p.img ? `url('${p.img}')` : 'none';
-  document.getElementById('pdDesc').innerHTML = `<p>${p.desc}</p>`;
+  document.getElementById('pdDesc').innerHTML = `<p>${p.ex}</p>`;
   document.getElementById('pdSpecs').innerHTML =
-    `<div class="spec"><div class="label">Discipline</div><div class="val">${p.disc}</div></div>` +
+    `<div class="spec"><div class="label">Disciplines</div><div class="val">${p.disc}</div></div>` +
     `<div class="spec"><div class="label">Category</div><div class="val">${p.cat}</div></div>` +
-    `<div class="spec"><div class="label">Location</div><div class="val">${p.loc}</div></div>` +
-    `<div class="spec"><div class="label">Year</div><div class="val">${p.year}</div></div>`;
+    `<div class="spec"><div class="label">Reference</div><div class="val">${String(PROJECTS.indexOf(p)+1).padStart(3,'0')}</div></div>` +
+    `<div class="spec"><div class="label">Status</div><div class="val">Complete</div></div>`;
   det.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -815,30 +845,131 @@ EXPERTISE.forEach((e,i)=>{
   expList.appendChild(d);
 });
 
-/* ---- AI TIMELINE ---- */
-const aiT = document.getElementById('aiTimeline');
-AI_STEPS.forEach(s=>{
+/* ---- AI STAGES (3D) ---- */
+const aiSt = document.getElementById('aiStages');
+AI_STEPS.forEach((s,i)=>{
   const d = document.createElement('div');
-  d.className = 'ai-step';
-  d.innerHTML = `<div class="year">${s.year} — ${s.label}</div><h3>${s.title}</h3><p>${s.desc}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
-  aiT.appendChild(d);
+  d.className = 'ai-stage rv';
+  d.innerHTML = `<div class="viz"><canvas id="aiviz${i}" data-viz="${s.viz}"></canvas><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><span class="cap">FIG. ${String(i+1).padStart(2,'0')} — ${s.year} · ${s.label.toUpperCase()}</span></div><div class="txt"><div class="yr">${s.year} — ${s.label}</div><h3>${s.title}</h3><p>${s.desc}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`;
+  aiSt.appendChild(d);
 });
 
-/* ---- CAREERS ---- */
-const cg = document.getElementById('careerGrid');
-CAREERS.forEach(c=>{
-  const d = document.createElement('div');
-  d.className = 'career-card';
-  d.innerHTML = `<div class="role">${c.role}</div><div class="loc">${c.loc}</div><div class="desc">${c.desc}</div><a class="apply" href="mailto:${c.email}">Apply →</a>`;
-  cg.appendChild(d);
-});
+/* ---- 3D wireframe renderer (canvas, no deps) ---- */
+(function(){
+  const canvases=[...document.querySelectorAll('.ai-stage canvas')];
+  const states=canvases.map(()=>({rot:0,active:false}));
+  // simple 3D projection
+  function project(p,rot,cx,cy,scale){
+    const [x,y,z]=p;
+    const cosR=Math.cos(rot),sinR=Math.sin(rot);
+    const rx=x*cosR - z*sinR, rz=x*sinR + z*cosR;
+    const cosP=Math.cos(0.4),sinP=Math.sin(0.4);
+    const ry=y*cosP - rz*sinP, rz2=y*sinP + rz*cosP;
+    const f=3.2/(3.2+rz2);
+    return [cx+rx*f*scale, cy+ry*f*scale, rz2];
+  }
+  function line(ctx,a,b,rot,cx,cy,scale,alpha){
+    const [x1,y1]=project(a,rot,cx,cy,scale);
+    const [x2,y2]=project(b,rot,cx,cy,scale);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  function box(ctx,rot,cx,cy,scale,s){
+    const v=[[-s,-s,-s],[s,-s,-s],[s,s,-s],[-s,s,-s],[-s,-s,s],[s,-s,s],[s,s,s],[-s,s,s]];
+    const e=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    e.forEach(([a,b])=>line(ctx,v[a],v[b],rot,cx,cy,scale,1));
+    return v;
+  }
+  function draw(i){
+    const c=canvases[i];
+    const ctx=c.getContext('2d');
+    const w=c.width=c.clientWidth*2, h=c.height=c.clientHeight*2;
+    const cx=w/2, cy=h/2, scale=Math.min(w,h)*0.16;
+    const rot=states[i].rot;
+    const viz=AI_STEPS[i].viz;
+    ctx.clearRect(0,0,w,h);
+    ctx.lineWidth=1.2;
+    ctx.strokeStyle='rgba(201,168,92,.55)';
+    ctx.fillStyle='rgba(244,241,234,.5)';
+    if(viz==='rag'){
+      // document stack + query beam
+      for(let k=0;k<5;k++){
+        ctx.save();ctx.translate(0,k*8-16);
+        box(ctx,rot,cx,cy,scale*0.5,1);
+        ctx.restore();
+      }
+      ctx.strokeStyle='rgba(43,74,111,.9)';
+      line(ctx,[0,-2,0],[0,2,0],rot,cx,cy,scale,1);
+    }else if(viz==='agent'){
+      // orbiting nodes = persistent memory
+      const v=box(ctx,rot,cx,cy,scale*0.45,1);
+      for(let k=0;k<6;k++){
+        const a=rot*1.5+k;
+        const p=[Math.cos(a)*1.4,Math.sin(a*0.7)*0.6,Math.sin(a)*1.4];
+        const [x,y]=project(p,rot,cx,cy,scale);
+        ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
+        line(ctx,v[0],p,rot,cx,cy,scale,1);
+      }
+    }else if(viz==='bim'){
+      // two interlocking grids
+      for(let g=0;g<2;g++){
+        const off=g*0.9-0.45;
+        for(let a=-1;a<=1;a+=0.5)line(ctx,[a,-1,off],[a,1,off],rot,cx,cy,scale,1);
+        for(let b=-1;b<=1;b+=0.5)line(ctx,[-1,b,off],[1,b,off],rot,cx,cy,scale,1);
+      }
+    }else if(viz==='mesh'){
+      // 4 office nodes connected
+      const nodes=[[0,0,0],[1.5,0.4,0.8],[-1.2,0.6,-0.6],[0.3,-1,1.4]];
+      for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++)line(ctx,nodes[a],nodes[b],rot,cx,cy,scale,1);
+      nodes.forEach(n=>{const [x,y]=project(n,rot,cx,cy,scale);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();});
+    }else if(viz==='portal'){
+      // radiating rings outward
+      for(let r=0.5;r<=2;r+=0.5){
+        ctx.beginPath();
+        for(let a=0;a<=6.3;a+=0.2){const p=[Math.cos(a)*r,Math.sin(a)*r,0];const [x,y]=project(p,rot,cx,cy,scale);a===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+        ctx.stroke();
+      }
+    }else if(viz==='mind'){
+      // dense icosphere-like lattice
+      const v=box(ctx,rot,cx,cy,scale*0.5,1);
+      for(let a=0;a<v.length;a++)for(let b=a+1;b<v.length;b++)line(ctx,v[a],v[b],rot,cx,cy,scale,0.35);
+      const [x,y]=project([0,0,0],rot,cx,cy,scale);ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
+    }
+  }
+  function tick(){
+    states.forEach((s,i)=>{if(s.active){s.rot+=0.012;draw(i);}});
+    requestAnimationFrame(tick);
+  }
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      const i=canvases.indexOf(e.target);
+      if(i>-1)states[i].active=e.isIntersecting;
+    });
+  },{threshold:0.1});
+  canvases.forEach(c=>obs.observe(c));
+  tick();
+})();
+
+/* ---- CAREERS (infinite swiper) ---- */
+const cg = document.getElementById('careerTrack');
+const cardHTML = c=>`<div class="career-card"><div class="role">${c.role}</div><div class="loc">${c.loc}</div><div class="desc">${c.desc}</div><a class="apply" href="mailto:${c.email}">Apply →</a></div>`;
+// duplicate for seamless loop
+[...CAREERS,...CAREERS].forEach(c=>{cg.innerHTML+=cardHTML(c);});
+// drag-to-scroll
+(function(){
+  const el=document.getElementById('careerSwiper');
+  let down=false,startX=0,scrollL=0;
+  el.addEventListener('pointerdown',e=>{down=true;startX=e.clientX;scrollL=el.scrollLeft;el.setPointerCapture(e.pointerId);el.style.cursor='grabbing';});
+  el.addEventListener('pointermove',e=>{if(!down)return;el.scrollLeft=scrollL-(e.clientX-startX);});
+  el.addEventListener('pointerup',()=>{down=false;el.style.cursor='grab';});
+  el.addEventListener('pointerleave',()=>{down=false;});
+})();
 
 /* ---- CONTACT ---- */
 const contactGrid = document.getElementById('contactGrid');
 OFFICES.forEach(o=>{
   const d = document.createElement('div');
   d.className = 'office';
-  d.innerHTML = `<h4>${o.city}</h4><p>${o.addr.join('<br>')}</p><div class="tel">${o.tel}</div><a class="email" href="mailto:${o.email}">${o.email}</a>`;
+  d.innerHTML = `<div class="city-img"><img src="${o.img}" alt="${o.city}" loading="eager"></div><h4>${o.city}</h4><p>${o.addr.join('<br>')}</p><div class="tel">${o.tel}</div><a class="email" href="mailto:${o.email}">${o.email}</a>`;
   contactGrid.appendChild(d);
 });
 
@@ -846,11 +977,11 @@ OFFICES.forEach(o=>{
 const dispTrack = document.getElementById('dispatchTrack');
 const dispDots = document.getElementById('dispDots');
 let dispIdx = 0;
-DISPATCH.forEach((d,i)=>{
+FIELD.forEach((d,i)=>{
   const s = document.createElement('div');
   s.className = 'dispatch-slide';
   const bg = d.img ? `<div class="bg" style="background-image:url('${d.img}')"></div>` : `<div class="bg" style="background:linear-gradient(135deg,var(--ink),#2a2520)"></div>`;
-  s.innerHTML = bg + `<div class="grad"></div><div class="content"><div class="tag">${d.tag}</div><h3>${d.title}</h3><p>${d.desc}</p><div class="links"><a href="#" onclick="openPdf('${d.title}');return false">Open PDF ↗</a><a href="#" class="dl" onclick="downloadPdf('${d.title}');return false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download</a></div></div>`;
+  s.innerHTML = bg + `<div class="grad"></div><div class="content"><div class="tag">${d.tag} · ${d.date}</div><h3>${d.t}</h3><p>${d.ex}</p><div class="links"><a href="#" onclick="openPdf('${d.t.replace(/'/g,"\\'")}');return false">Read dispatch ↗</a><a href="#" class="dl" onclick="downloadPdf('${d.t.replace(/'/g,"\\'")}','${d.img}');return false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download</a></div></div>`;
   dispTrack.appendChild(s);
   const dot = document.createElement('div');
   dot.className = 'dot'+(i===0?' active':'');
@@ -862,14 +993,14 @@ function goSlide(i){
   dispTrack.style.transform = `translateX(-${i*100}%)`;
   dispDots.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active',j===i));
 }
-document.getElementById('dispPrev').onclick = ()=>goSlide((dispIdx-1+DISPATCH.length)%DISPATCH.length);
-document.getElementById('dispNext').onclick = ()=>goSlide((dispIdx+1)%DISPATCH.length);
+document.getElementById('dispPrev').onclick = ()=>goSlide((dispIdx-1+FIELD.length)%FIELD.length);
+document.getElementById('dispNext').onclick = ()=>goSlide((dispIdx+1)%FIELD.length);
 // touch swipe
 let touchStartX=0;
 dispTrack.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;},{passive:true});
 dispTrack.addEventListener('touchend',e=>{
   const dx = e.changedTouches[0].clientX - touchStartX;
-  if(Math.abs(dx)>50){dx<0?goSlide((dispIdx+1)%DISPATCH.length):goSlide((dispIdx-1+DISPATCH.length)%DISPATCH.length);}
+  if(Math.abs(dx)>50){dx<0?goSlide((dispIdx+1)%FIELD.length):goSlide((dispIdx-1+FIELD.length)%FIELD.length);}
 },{passive:true});
 
 /* ---- PDF OVERLAY ---- */
@@ -879,10 +1010,10 @@ function openPdf(title){
   document.getElementById('pdfOverlay').classList.add('open');
   document.body.style.overflow='hidden';
 }
-function downloadPdf(title){
+function downloadPdf(title,img){
   const a = document.getElementById('pdfDownload');
-  a.href = 'https://sutherlandengineers.com/wp-content/uploads/2025/08/Architect-and-Builder-Jul-Aug-2025_Page_02.pdf';
-  a.download = title + '.pdf';
+  a.href = img || '#';
+  a.download = (title||'sutherland-dispatch') + '.jpg';
 }
 document.getElementById('pdfClose').onclick = ()=>{
   document.getElementById('pdfOverlay').classList.remove('open');
