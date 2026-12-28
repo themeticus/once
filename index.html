@@ -85,6 +85,7 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0)}
 
 /* ---- sections ---- */
 section{position:relative;z-index:1;padding:clamp(4rem,8vh,7rem) clamp(1.2rem,4vw,3rem)}
+section.full-bleed-sec{padding-left:0;padding-right:0;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);width:100vw}
 .wrap{max-width:1400px;margin:0 auto}
 .sec-head{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:clamp(2rem,4vh,3.5rem)}
 .sec-num{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;color:var(--brass)}
@@ -141,10 +142,11 @@ section{position:relative;z-index:1;padding:clamp(4rem,8vh,7rem) clamp(1.2rem,4v
 .chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:.45rem 1rem;border:1px solid var(--hair);border-radius:2rem;cursor:pointer;transition:.35s var(--ease);color:var(--ink-soft);background:none}
 .chip:hover{border-color:var(--brass);color:var(--brass)}
 .chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.proj-carousel{position:relative;overflow:hidden;border:1px solid var(--hair);background:var(--paper-2);aspect-ratio:16/9;cursor:grab;user-select:none;touch-action:pan-y}
-.proj-carousel:active{cursor:grabbing}
-.proj-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
-.proj-slide.active{opacity:1;pointer-events:auto}
+.proj-carousel{position:relative;width:100%;overflow:hidden;background:var(--ink)}
+.proj-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.proj-track::-webkit-scrollbar{display:none}
+.proj-track:active{cursor:grabbing}
+.proj-slide{position:relative;flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;overflow:hidden}
 .proj-slide .img{position:absolute;inset:0;background-size:cover;background-position:center}
 .proj-slide .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--paper-2),var(--paper));opacity:.6}
 .proj-slide .fallback svg{width:40%;height:auto;opacity:.15}
@@ -156,7 +158,7 @@ section{position:relative;z-index:1;padding:clamp(4rem,8vh,7rem) clamp(1.2rem,4v
 .proj-carousel .counter{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:rgba(244,241,234,.7)}
 .proj-carousel .arrow{width:40px;height:40px;border:1px solid rgba(244,241,234,.3);background:rgba(25,23,20,.4);color:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:.3s;font-size:1rem}
 .proj-carousel .arrow:hover{background:rgba(201,168,92,.3);border-color:var(--brass)}
-.proj-carousel .dots{position:absolute;bottom:1rem;left:1.2rem;display:flex;gap:.4rem;z-index:3}
+.proj-carousel .dots{position:absolute;bottom:1rem;left:1.2rem;display:flex;gap:.4rem;z-index:3;flex-wrap:wrap;max-width:60%}
 .proj-carousel .dot{width:8px;height:8px;border-radius:50%;background:rgba(244,241,234,.3);cursor:pointer;transition:.3s}
 .proj-carousel .dot.active{background:var(--brass);transform:scale(1.3)}
 
@@ -459,14 +461,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
 </div>
 
 <!-- PROJECTS -->
-<section id="projects">
-  <div class="sec-head rv">
+<section id="projects" class="full-bleed-sec">
+  <div class="sec-head rv" style="padding:0 clamp(1.2rem,4vw,3rem)">
     <span class="sec-num">03 —</span>
     <h2 class="sec-title">Selected <em>work</em>.</h2>
   </div>
-  <div class="filter-chips rv" id="chips"></div>
+  <div class="filter-chips rv" id="chips" style="padding:0 clamp(1.2rem,4vw,3rem)"></div>
   <div class="proj-carousel rv" id="projCarousel"></div>
-  <p class="rv" style="font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--ink-faint);margin-top:1.4rem" id="countNote"></p>
+  <p class="rv" style="font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--ink-faint);margin-top:1.4rem;padding:0 clamp(1.2rem,4vw,3rem)" id="countNote"></p>
 </section>
 
 <!-- PROJECT DETAIL OVERLAY -->
@@ -730,17 +732,22 @@ function renderProjects(filter){
   el.innerHTML = '';
   carouselList = filter==='All'?PROJECTS:PROJECTS.filter(p=>p.cat===filter);
   carouselIdx = 0;
+  // track
+  const track = document.createElement('div');
+  track.className = 'proj-track';
+  track.id = 'projTrack';
   carouselList.forEach((p,i)=>{
     const d = document.createElement('div');
-    d.className = 'proj-slide' + (i===0?' active':'');
+    d.className = 'proj-slide';
     const bg = p.img ?
       `<div class="img" style="background-image:url('${p.img}')"></div>` :
       `<div class="fallback"><svg viewBox="0 0 40 40" fill="none"><rect x="2" y="2" width="36" height="36" stroke="currentColor" stroke-width="1"/><path d="M20 8 L12 32 M20 8 L28 32 M14 24 H26" stroke="currentColor" stroke-width="1.5"/></svg></div>`;
     d.innerHTML = bg +
       `<div class="info"><h4>${p.t}</h4><div class="meta">${p.disc}</div><div class="ex">${p.ex}</div></div>`;
     d.onclick = ()=>openProject(PROJECTS.indexOf(p));
-    el.appendChild(d);
+    track.appendChild(d);
   });
+  el.appendChild(track);
   // controls
   const ctrl = document.createElement('div');
   ctrl.className = 'ctrl';
@@ -761,23 +768,26 @@ function renderProjects(filter){
   // wire arrows
   document.getElementById('carouselPrev').onclick = (e)=>{e.stopPropagation();goSlide(carouselIdx-1);};
   document.getElementById('carouselNext').onclick = (e)=>{e.stopPropagation();goSlide(carouselIdx+1);};
-  // swipe
-  let sx=0, dragging=false;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.arrow')||e.target.closest('.dot'))return;dragging=true;sx=e.clientX;carouselPaused=true;});
-  el.addEventListener('pointerup',e=>{if(!dragging)return;const dx=e.clientX-sx;if(Math.abs(dx)>50)goSlide(carouselIdx+(dx<0?1:-1));dragging=false;setTimeout(()=>carouselPaused=false,2000);});
-  el.addEventListener('pointerleave',()=>{dragging=false;});
+  // sync dots/counter on native scroll (swipe)
+  track.addEventListener('scroll',()=>{
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if(i!==carouselIdx){
+      carouselIdx = i;
+      document.querySelectorAll('.proj-carousel .dot').forEach((d,j)=>d.classList.toggle('active',j===carouselIdx));
+      document.getElementById('carouselCounter').textContent = (carouselIdx+1)+' / '+carouselList.length;
+    }
+  });
   // auto-advance
   clearInterval(carouselTimer);
   carouselTimer = setInterval(()=>{if(!carouselPaused)goSlide(carouselIdx+1);},10000);
   document.getElementById('countNote').textContent = carouselList.length + ' project' + (carouselList.length!==1?'s':'') + ' shown';
 }
 function goSlide(i){
-  const slides = document.querySelectorAll('.proj-slide');
-  const dots = document.querySelectorAll('.proj-carousel .dot');
-  const n = slides.length;
+  const track = document.getElementById('projTrack');
+  const n = carouselList.length;
   carouselIdx = ((i%n)+n)%n;
-  slides.forEach((s,j)=>s.classList.toggle('active',j===carouselIdx));
-  dots.forEach((d,j)=>d.classList.toggle('active',j===carouselIdx));
+  track.scrollTo({left: carouselIdx * track.clientWidth, behavior:'smooth'});
+  document.querySelectorAll('.proj-carousel .dot').forEach((d,j)=>d.classList.toggle('active',j===carouselIdx));
   document.getElementById('carouselCounter').textContent = (carouselIdx+1)+' / '+n;
 }
 renderProjects('All');
