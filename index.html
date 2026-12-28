@@ -929,11 +929,11 @@ AI_STEPS.forEach((s,i)=>{
     scene(i,states[i].t,cx,cy,s,ctx);
   }
   function tick(){
-    states.forEach((st,i)=>{if(st.active){st.t+=.005;try{draw(i);}catch(e){window.__drawErr=e.message;}}});
+    states.forEach((st,i)=>{if(st.active){st.t+=.005;draw(i);}});
     requestAnimationFrame(tick);
   }
   // fallback for headless/hidden contexts where rAF stalls
-  setInterval(()=>{states.forEach((st,i)=>{if(st.active){st.t+=.005;try{draw(i);}catch(e){window.__drawErr=e.message;}}});},16);
+  setInterval(()=>{states.forEach((st,i)=>{if(st.active){st.t+=.005;draw(i);}});},16);
   const obs=new IntersectionObserver(es=>{
     es.forEach(e=>{
       const i=canvases.indexOf(e.target);
@@ -952,7 +952,6 @@ AI_STEPS.forEach((s,i)=>{
   addEventListener('scroll',checkVisible,{passive:true});
   addEventListener('resize',checkVisible);
   checkVisible();
-  window.__aiDebug=()=>states.map(s=>s.active);
   tick();
 })();
 
