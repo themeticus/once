@@ -68,24 +68,8 @@ body.menu-open .mobile-menu{clip-path:inset(0 0 0 0)}
 @media(max-width:960px){.section-nav{display:none}}
 
 /* ---- flow bar ---- */
-.flow-bar{position:fixed;bottom:0;left:0;right:0;z-index:58;display:flex;justify-content:space-between;align-items:center;padding:.7rem clamp(1.2rem,4vw,3rem);background:rgba(244,241,234,.94);backdrop-filter:blur(12px);border-top:1px solid var(--hair);font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;transform:translateY(100%);transition:transform .5s var(--ease)}
-.flow-bar.show{transform:translateY(0)}
-.flow-bar .prev,.flow-bar .next{display:flex;align-items:center;gap:.5rem;color:var(--ink-soft);text-decoration:none;transition:.3s;cursor:pointer;border:0;background:none;font:inherit}
-.flow-bar .prev:hover,.flow-bar .next:hover{color:var(--brass)}
-.flow-bar .prev::before{content:"←"}
-.flow-bar .next::after{content:"→"}
-.flow-bar .mid{color:var(--ink-faint);font-size:.62rem}
-@media(max-width:620px){.flow-bar .mid{display:none}}
 
 /* ---- big arrows ---- */
-.big-arrows{position:fixed;inset:0;z-index:40;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1rem,3vw,3rem)}
-.big-arrow{pointer-events:auto;cursor:pointer;background:none;border:0;opacity:0;transition:opacity .5s var(--ease),transform .5s var(--ease);display:flex;align-items:center;justify-content:center;width:clamp(50px,6vw,80px);height:clamp(50px,6vw,80px)}
-.big-arrow svg{width:100%;height:100%}
-.big-arrow.left{transform:translateX(-20px)}
-.big-arrow.right{transform:translateX(20px)}
-.big-arrow.show{opacity:.35;transform:translateX(0)}
-.big-arrow.show:hover{opacity:.7}
-.big-arrow.show:active{transform:scale(.92)}
 
 /* ---- buttons ---- */
 .btn-ghost{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);padding:.85rem 1.7rem;text-decoration:none;transition:.4s var(--ease)}
@@ -143,14 +127,6 @@ section{position:relative;z-index:1;padding:clamp(4rem,8vh,7rem) clamp(1.2rem,4v
 .team-sec .overlay .txt .badge{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-2);border:1px solid rgba(201,168,92,.4);padding:.3rem .8rem;margin-bottom:1rem}
 
 /* ---- map ---- */
-.map-sec{padding:clamp(3rem,6vh,5rem) clamp(1.2rem,4vw,3rem)}
-.map-wrap{position:relative;max-width:1200px;margin:0 auto;aspect-ratio:2/1}
-.map-wrap svg{width:100%;height:100%}
-.map-dot{fill:var(--brass);r:4;transition:.4s var(--ease)}
-.map-dot:hover{r:7;fill:var(--brass-2)}
-.map-ring{fill:none;stroke:var(--brass);stroke-width:1;opacity:.3}
-.map-label{font-family:var(--mono);font-size:9px;letter-spacing:.15em;fill:var(--ink-soft);text-transform:uppercase}
-.map-line{stroke:var(--blueprint);stroke-width:.5;stroke-dasharray:4 3;opacity:.25;fill:none}
 
 /* ---- memberships ---- */
 .memberships{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:clamp(2rem,4vh,3rem) clamp(1.2rem,4vw,3rem);background:var(--paper-2)}
@@ -241,6 +217,11 @@ section{position:relative;z-index:1;padding:clamp(4rem,8vh,7rem) clamp(1.2rem,4v
 .ai-stage .viz .corner.tr{top:.6rem;right:.6rem;border-left:0;border-bottom:0}
 .ai-stage .viz .corner.bl{bottom:.6rem;left:.6rem;border-right:0;border-top:0}
 .ai-stage .viz .corner.br{bottom:.6rem;right:.6rem;border-left:0;border-top:0}
+.ai-stage .viz .node{position:absolute;transform:translate(-50%,-50%);width:min(120px,34%);text-align:center;background:rgba(244,241,234,.05);border:1px solid rgba(244,241,234,.16);border-radius:10px;padding:.6rem .4rem;backdrop-filter:blur(4px);opacity:0;transition:opacity .6s ease,border-color .6s ease,box-shadow .6s ease}
+.ai-stage .viz .node.on{opacity:1;border-color:rgba(201,168,92,.55);box-shadow:0 0 24px rgba(201,168,92,.12)}
+.ai-stage .viz .node .n-t{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);margin-bottom:.15rem}
+.ai-stage .viz .node .n-s{font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,241,234,.45)}
+.ai-stage .viz .node.act{border-color:var(--brass-2);box-shadow:0 0 28px rgba(201,168,92,.22)}
 .ai-stage .txt .yr{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-2);margin-bottom:.5rem}
 .ai-stage .txt h3{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:300;margin-bottom:.7rem}
 .ai-stage .txt p{color:rgba(244,241,234,.65);max-width:46ch;font-size:.95rem;margin-bottom:1.1rem}
@@ -352,7 +333,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
   <a href="#top" data-sec="top"><span class="lbl">Top</span><span class="dot"></span></a>
   <a href="#about" data-sec="about"><span class="lbl">Practice</span><span class="dot"></span></a>
   <a href="#team" data-sec="team"><span class="lbl">Team</span><span class="dot"></span></a>
-  <a href="#map" data-sec="map"><span class="lbl">Reach</span><span class="dot"></span></a>
+
   <a href="#projects" data-sec="projects"><span class="lbl">Work</span><span class="dot"></span></a>
   <a href="#expertise" data-sec="expertise"><span class="lbl">Expertise</span><span class="dot"></span></a>
   <a href="#ai" data-sec="ai"><span class="lbl">AI Strategy</span><span class="dot"></span></a>
@@ -360,23 +341,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
   <a href="#dispatch" data-sec="dispatch"><span class="lbl">Field</span><span class="dot"></span></a>
   <a href="#contact" data-sec="contact"><span class="lbl">Contact</span><span class="dot"></span></a>
 </nav>
-
-<!-- flow bar -->
-<div class="flow-bar" id="flowBar" role="navigation" aria-label="Section flow">
-  <button class="prev" id="flowPrev" aria-label="Previous section">Previous</button>
-  <span class="mid" id="flowMid"></span>
-  <button class="next" id="flowNext" aria-label="Next section">Next</button>
-</div>
-
-<!-- big arrows -->
-<div class="big-arrows" id="bigArrows">
-  <button class="big-arrow left" id="arrowLeft" aria-label="Previous section">
-    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M25 8 L12 20 L25 32"/></svg>
-  </button>
-  <button class="big-arrow right" id="arrowRight" aria-label="Next section">
-    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 8 L28 20 L15 32"/></svg>
-  </button>
-</div>
 
 <header id="hdr">
   <a href="#top" class="logo">
@@ -445,6 +409,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
       <p>Sutherland is a South African based multi-disciplinary consulting engineering practice, founded in 1991, with offices in Cape Town, Johannesburg, Durban and Nairobi. Our services include Structural, Civil, Mechanical (HVAC, Wet Services, Fire, Vertical Transportation and Energy Modelling), Electrical, Electronic and Specialist Façade Engineering Services.</p>
       <p>We are committed to thoroughly optimising all engineering aspects under our control. We pride ourselves in offering optimal engineering solutions, innovative and proactive planning, technologically cutting-edge design and personal hands-on attention to our clients and fellow professionals.</p>
       <p>Our passion and drive are summarised by our encompassing motto — <em>optimal engineering</em> — to explore worldwide trends, adopt early advances in building materials, methods, and remain on the technological cutting edge through integrated BIM and collaborative teamwork across ten disciplines.</p>
+      <p class="disc-links">We work across: <a href="#expertise">Structural</a> · <a href="#expertise">Civil</a> · <a href="#expertise">Mechanical</a> · <a href="#expertise">HVAC</a> · <a href="#expertise">Wet Services</a> · <a href="#expertise">Fire</a> · <a href="#expertise">Vertical Transportation</a> · <a href="#expertise">Electrical</a> · <a href="#expertise">Electronic</a> · <a href="#expertise">Façade</a></p>
     </div>
     <div class="rv">
       <div class="stats">
@@ -471,44 +436,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
   </div>
 </section>
 
-<!-- MAP -->
-<section class="map-sec" id="map">
-  <div class="sec-head rv">
-    <span class="sec-num">02 —</span>
-    <h2 class="sec-title">Where we <em>work</em>.</h2>
-  </div>
-  <div class="map-wrap rv">
-    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
-      <!-- simplified Africa outline -->
-      <path d="M380 40 Q420 35 460 50 Q500 60 520 90 Q540 120 535 160 Q530 200 510 240 Q490 280 460 310 Q430 340 400 355 Q370 365 340 355 Q310 340 290 310 Q270 280 265 240 Q260 200 270 160 Q280 120 300 90 Q320 60 350 45 Q365 40 380 40Z" fill="none" stroke="var(--blueprint)" stroke-width=".8" opacity=".2"/>
-      <!-- connections -->
-      <path class="map-line" d="M340 280 L360 200 L400 160 L440 180"/>
-      <path class="map-line" d="M360 200 L380 120"/>
-      <!-- dots -->
-      <circle class="map-dot" cx="340" cy="280" r="5"/>
-      <circle class="map-ring" cx="340" cy="280" r="12"/>
-      <text class="map-label" x="320" y="300">Cape Town</text>
-      <circle class="map-dot" cx="360" cy="200" r="5"/>
-      <circle class="map-ring" cx="360" cy="200" r="12"/>
-      <text class="map-label" x="340" y="190">Johannesburg</text>
-      <circle class="map-dot" cx="400" cy="160" r="5"/>
-      <circle class="map-ring" cx="400" cy="160" r="12"/>
-      <text class="map-label" x="410" y="155">Durban</text>
-      <circle class="map-dot" cx="440" cy="180" r="5"/>
-      <circle class="map-ring" cx="440" cy="180" r="12"/>
-      <text class="map-label" x="450" y="175">Nairobi</text>
-      <!-- sub-saharan spread -->
-      <circle cx="300" cy="240" r="2.5" fill="var(--brass)" opacity=".4"/>
-      <circle cx="320" cy="220" r="2.5" fill="var(--brass)" opacity=".4"/>
-      <circle cx="380" cy="240" r="2.5" fill="var(--brass)" opacity=".4"/>
-      <circle cx="420" cy="220" r="2.5" fill="var(--brass)" opacity=".4"/>
-      <circle cx="350" cy="260" r="2.5" fill="var(--brass)" opacity=".4"/>
-      <circle cx="400" cy="200" r="2.5" fill="var(--brass)" opacity=".4"/>
-      <text class="map-label" x="280" y="340" style="font-size:7px;opacity:.5">Sub-Saharan Africa · 12+ countries</text>
-    </svg>
-  </div>
-</section>
-
 <!-- MEMBERSHIPS -->
 <div class="memberships rv">
   <div class="inner">
@@ -518,7 +445,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:clam
     <span class="org">ECSA</span>
     <span class="org">SAICE</span>
     <span class="org">GBCSA</span>
-    <span class="org">CTBUH <span class="founding">Founding Member</span></span>
+    <span class="org">CTBUH</span>
     <span class="org">SAPOA</span>
     <span class="org">ASHRAE</span>
     <span class="org">SAIEE</span>
@@ -736,12 +663,18 @@ const EXPERTISE = [
 ];
 
 const AI_STEPS = [
-  {year:"2027",label:"Foundation",title:"Local Sovereign RAG",desc:"Deploy retrieval-augmented generation on local, sovereign hardware. Every standard, every specification, every past project — indexed and queryable, never leaving the building. No per-token bills. No cloud dependency. No data leaving South African soil.",tags:["Sovereign Compute","Local LLM","Vector Index"],viz:"rag"},
-  {year:"2028",label:"Memory",title:"Durable Agent",desc:"A persistent engineering agent that survives across sessions — carrying institutional memory forward. It learns our methods, our clients, our corrections. The engineer's assistant becomes a member of the team, not a tool you reopen each morning.",tags:["Durable Persistence","Agent Memory","Autonomy"],viz:"agent"},
-  {year:"2029",label:"Integration",title:"BIM ↔ Intelligence",desc:"Wire the agent into the BIM pipeline. Clash detection, code compliance, and spec verification run continuously — the model checks itself against the corpus of our own accumulated knowledge before a human ever opens the file.",tags:["BIM Pipeline","Auto-QA","Code Check"],viz:"bim"},
-  {year:"2030",label:"Scale",title:"Multi-Office Cognition",desc:"One shared knowledge plane across Cape Town, Johannesburg, Durban and Nairobi. A structural solution in Lagos informs a mechanical design in Addis Ababa. The practice thinks as one, across borders and disciplines.",tags:["Shared Knowledge","Cross-Office","Sync"],viz:"mesh"},
-  {year:"2031",label:"External",title:"Client-Facing Intelligence",desc:"Expose the intelligence layer to clients. Project status, engineering queries, design rationale — queryable in natural language by the client's own team. The practice's brain becomes a service, not a secret.",tags:["Client Portal","NL Query","Transparency"],viz:"portal"},
-  {year:"2032",label:"Moat",title:"The House Mind",desc:"Six years of compounding. The accumulated corpus, the trained agent, the integrated pipeline — a cognitive asset no competitor can replicate by buying a chatbot. Sutherland doesn't use AI. Sutherland is AI — in the engineering sense. Optimal, by design.",tags:["Compounding","Moat","House Mind"],viz:"mind"}
+  {year:"2027",label:"Foundation",title:"Local Sovereign RAG",desc:"Deploy retrieval-augmented generation on local, sovereign hardware. Every standard, every specification, every past project — indexed and queryable, never leaving the building. No per-token bills. No cloud dependency. No data leaving South African soil.",tags:["Sovereign Compute","Local LLM","Vector Index"],viz:"rag",
+    steps:[["Corpus","Standards · Specs · Past projects"],["Local index","Sovereign vector store"],["Retrieval","Query → relevant context"],["Answer","On-premise LLM"]]},
+  {year:"2028",label:"Memory",title:"Durable Agent",desc:"A persistent engineering agent that survives across sessions — carrying institutional memory forward. It learns our methods, our clients, our corrections. The engineer's assistant becomes a member of the team, not a tool you reopen each morning.",tags:["Durable Persistence","Agent Memory","Autonomy"],viz:"agent",
+    steps:[["Session","Engineer query"],["Agent","Method · Client · Correction"],["Memory","Persist across sessions"],["Continuity","Institutional knowledge"]]},
+  {year:"2029",label:"Integration",title:"BIM ↔ Intelligence",desc:"Wire the agent into the BIM pipeline. Clash detection, code compliance, and spec verification run continuously — the model checks itself against the corpus of our own accumulated knowledge before a human ever opens the file.",tags:["BIM Pipeline","Auto-QA","Code Check"],viz:"bim",
+    steps:[["BIM model","Design files in"],["Agent","Clash · Code · Spec check"],["Corpus","Sutherland knowledge"],["Verified","Before review"]]},
+  {year:"2030",label:"Scale",title:"Multi-Office Cognition",desc:"One shared knowledge plane across Cape Town, Johannesburg, Durban and Nairobi. A structural solution in Lagos informs a mechanical design in Addis Ababa. The practice thinks as one, across borders and disciplines.",tags:["Shared Knowledge","Cross-Office","Sync"],viz:"mesh",
+    steps:[["Cape Town","Office node"],["Johannesburg","Office node"],["Durban","Office node"],["Nairobi","Office node"]]},
+  {year:"2031",label:"External",title:"Client-Facing Intelligence",desc:"Expose the intelligence layer to clients. Project status, engineering queries, design rationale — queryable in natural language by the client's own team. The practice's brain becomes a service, not a secret.",tags:["Client Portal","NL Query","Transparency"],viz:"portal",
+    steps:[["Client","Natural language query"],["Intelligence layer","Sovereign retrieval"],["Answer","Status · Rationale"],["Transparency","Open book"]]},
+  {year:"2032",label:"Moat",title:"The House Mind",desc:"Six years of compounding. The accumulated corpus, the trained agent, the integrated pipeline — a cognitive asset no competitor can replicate by buying a chatbot. Sutherland doesn't use AI. Sutherland is AI — in the engineering sense. Optimal, by design.",tags:["Compounding","Moat","House Mind"],viz:"mind",
+    steps:[["Corpus","Everything learned"],["Agent","Everything remembered"],["Pipeline","Everything verified"],["House mind","Compounding moat"]]},
 ];
 
 const CAREERS = [
@@ -756,9 +689,9 @@ const CAREERS = [
 ];
 
 const OFFICES = [
-  {city:"Cape Town",addr:["2A Nautica Building","The Water Club","Beach Road","Granger Bay","8005"],tel:"+27 21 425 0065",email:"office@sutherlandengineers.com",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/CapeTown_CityHall.jpg/1920px-CapeTown_CityHall.jpg"},
+  {city:"Cape Town",addr:["2A Nautica Building","The Water Club","Beach Road","Granger Bay","8005"],tel:"+27 21 425 0065",email:"office@sutherlandengineers.com",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Cape_Town_from_Table_Mountain.jpg/1920px-Cape_Town_from_Table_Mountain.jpg"},
   {city:"Johannesburg",addr:["Ground Floor","25 Rudd Road","Illovo","2193"],tel:"+27 11 268 1412",email:"office@sutherlandengineers.com",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Johannesburg-city-skyline-night.jpg/1920px-Johannesburg-city-skyline-night.jpg"},
-  {city:"Durban",addr:["Suite 101","Ridgeside Office Park","77 Richefond Circle","Umhlanga Ridge","4319"],tel:"+27 31 566 3435",email:"office@sutherlandengineers.com",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Durban_Central.jpg/1920px-Durban_Central.jpg"},
+  {city:"Durban",addr:["Suite 101","Ridgeside Office Park","77 Richefond Circle","Umhlanga Ridge","4319"],tel:"+27 31 566 3435",email:"office@sutherlandengineers.com",img:"https://upload.wikimedia.org/wikipedia/commons/f/fd/Durban_skyline.jpg"},
   {city:"Nairobi",addr:["P O Box 856-00606","Nairobi"],tel:"+254 735 060 982",email:"kenya@sutherlandengineers.com",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Nairobi%2C_view_from_KICC.JPG/1920px-Nairobi%2C_view_from_KICC.JPG"}
 ];
 
@@ -850,103 +783,42 @@ const aiSt = document.getElementById('aiStages');
 AI_STEPS.forEach((s,i)=>{
   const d = document.createElement('div');
   d.className = 'ai-stage rv';
-  d.innerHTML = `<div class="viz"><canvas id="aiviz${i}" data-viz="${s.viz}"></canvas><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><span class="cap">FIG. ${String(i+1).padStart(2,'0')} — ${s.year} · ${s.label.toUpperCase()}</span></div><div class="txt"><div class="yr">${s.year} — ${s.label}</div><h3>${s.title}</h3><p>${s.desc}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`;
+  const xs = s.steps.map((_,k)=>14+k*24);
+  const ys = s.steps.map((_,k)=>k%2?60:40);
+  const nodes = s.steps.map((st,k)=>`<div class="node" data-k="${k}" style="left:${xs[k]}%;top:${ys[k]}%"><div class="n-t">${st[0]}</div><div class="n-s">${st[1]}</div></div>`).join('');
+  const wires = `<svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${s.steps.map((_,k)=>(k===0?'M':'L')+' '+xs[k]+' '+ys[k]).join(' ')}" stroke="rgba(201,168,92,.35)" fill="none" stroke-width=".4"/></svg>`;
+  d.innerHTML = `<div class="viz">${wires}${nodes}<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><span class="cap">FIG. ${String(i+1).padStart(2,'0')} — ${s.year} · ${s.label.toUpperCase()}</span></div><div class="txt"><div class="yr">${s.year} — ${s.label}</div><h3>${s.title}</h3><p>${s.desc}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`;
   aiSt.appendChild(d);
 });
 
-/* ---- 3D wireframe renderer (canvas, no deps) ---- */
+/* ---- AI node-story sequencer (n8n-style) ---- */
 (function(){
-  const canvases=[...document.querySelectorAll('.ai-stage canvas')];
-  const states=canvases.map(()=>({rot:0,active:false}));
-  // simple 3D projection
-  function project(p,rot,cx,cy,scale){
-    const [x,y,z]=p;
-    const cosR=Math.cos(rot),sinR=Math.sin(rot);
-    const rx=x*cosR - z*sinR, rz=x*sinR + z*cosR;
-    const cosP=Math.cos(0.4),sinP=Math.sin(0.4);
-    const ry=y*cosP - rz*sinP, rz2=y*sinP + rz*cosP;
-    const f=3.2/(3.2+rz2);
-    return [cx+rx*f*scale, cy+ry*f*scale, rz2];
-  }
-  function line(ctx,a,b,rot,cx,cy,scale,alpha){
-    const [x1,y1]=project(a,rot,cx,cy,scale);
-    const [x2,y2]=project(b,rot,cx,cy,scale);
-    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
-  }
-  function box(ctx,rot,cx,cy,scale,s){
-    const v=[[-s,-s,-s],[s,-s,-s],[s,s,-s],[-s,s,-s],[-s,-s,s],[s,-s,s],[s,s,s],[-s,s,s]];
-    const e=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-    e.forEach(([a,b])=>line(ctx,v[a],v[b],rot,cx,cy,scale,1));
-    return v;
-  }
-  function draw(i){
-    const c=canvases[i];
-    const ctx=c.getContext('2d');
-    const w=c.width=c.clientWidth*2, h=c.height=c.clientHeight*2;
-    const cx=w/2, cy=h/2, scale=Math.min(w,h)*0.16;
-    const rot=states[i].rot;
-    const viz=AI_STEPS[i].viz;
-    ctx.clearRect(0,0,w,h);
-    ctx.lineWidth=1.2;
-    ctx.strokeStyle='rgba(201,168,92,.55)';
-    ctx.fillStyle='rgba(244,241,234,.5)';
-    if(viz==='rag'){
-      // document stack + query beam
-      for(let k=0;k<5;k++){
-        ctx.save();ctx.translate(0,k*8-16);
-        box(ctx,rot,cx,cy,scale*0.5,1);
-        ctx.restore();
-      }
-      ctx.strokeStyle='rgba(43,74,111,.9)';
-      line(ctx,[0,-2,0],[0,2,0],rot,cx,cy,scale,1);
-    }else if(viz==='agent'){
-      // orbiting nodes = persistent memory
-      const v=box(ctx,rot,cx,cy,scale*0.45,1);
-      for(let k=0;k<6;k++){
-        const a=rot*1.5+k;
-        const p=[Math.cos(a)*1.4,Math.sin(a*0.7)*0.6,Math.sin(a)*1.4];
-        const [x,y]=project(p,rot,cx,cy,scale);
-        ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
-        line(ctx,v[0],p,rot,cx,cy,scale,1);
-      }
-    }else if(viz==='bim'){
-      // two interlocking grids
-      for(let g=0;g<2;g++){
-        const off=g*0.9-0.45;
-        for(let a=-1;a<=1;a+=0.5)line(ctx,[a,-1,off],[a,1,off],rot,cx,cy,scale,1);
-        for(let b=-1;b<=1;b+=0.5)line(ctx,[-1,b,off],[1,b,off],rot,cx,cy,scale,1);
-      }
-    }else if(viz==='mesh'){
-      // 4 office nodes connected
-      const nodes=[[0,0,0],[1.5,0.4,0.8],[-1.2,0.6,-0.6],[0.3,-1,1.4]];
-      for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++)line(ctx,nodes[a],nodes[b],rot,cx,cy,scale,1);
-      nodes.forEach(n=>{const [x,y]=project(n,rot,cx,cy,scale);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();});
-    }else if(viz==='portal'){
-      // radiating rings outward
-      for(let r=0.5;r<=2;r+=0.5){
-        ctx.beginPath();
-        for(let a=0;a<=6.3;a+=0.2){const p=[Math.cos(a)*r,Math.sin(a)*r,0];const [x,y]=project(p,rot,cx,cy,scale);a===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
-        ctx.stroke();
-      }
-    }else if(viz==='mind'){
-      // dense icosphere-like lattice
-      const v=box(ctx,rot,cx,cy,scale*0.5,1);
-      for(let a=0;a<v.length;a++)for(let b=a+1;b<v.length;b++)line(ctx,v[a],v[b],rot,cx,cy,scale,0.35);
-      const [x,y]=project([0,0,0],rot,cx,cy,scale);ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
-    }
-  }
-  function tick(){
-    states.forEach((s,i)=>{if(s.active){s.rot+=0.012;draw(i);}});
-    requestAnimationFrame(tick);
-  }
-  const obs=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      const i=canvases.indexOf(e.target);
-      if(i>-1)states[i].active=e.isIntersecting;
-    });
-  },{threshold:0.1});
-  canvases.forEach(c=>obs.observe(c));
-  tick();
+  const stages=[...document.querySelectorAll('.ai-stage')];
+  stages.forEach(st=>{
+    const nodes=[...st.querySelectorAll('.node')];
+    let timer=null;
+    const seq=()=>{
+      let k=0;
+      const step=()=>{
+        nodes.forEach((n,j)=>n.classList.toggle('act',j===k));
+        k=(k+1)%nodes.length;
+        timer=setTimeout(step,1400);
+      };
+      step();
+    };
+    const obs=new IntersectionObserver(es=>{
+      es.forEach(e=>{
+        if(e.isIntersecting){
+          nodes.forEach((n,j)=>setTimeout(()=>n.classList.add('on'),j*260));
+          seq();
+        }else{
+          clearTimeout(timer);
+          nodes.forEach(n=>n.classList.remove('on','act'));
+        }
+      });
+    },{threshold:0.25});
+    obs.observe(st);
+  });
 })();
 
 /* ---- CAREERS (infinite swiper) ---- */
@@ -1022,13 +894,9 @@ document.getElementById('pdfClose').onclick = ()=>{
 };
 
 /* ---- SECTION NAV + FLOW ---- */
-const SECTIONS = ['top','about','team','map','projects','expertise','ai','careers','dispatch','contact'];
+const SECTIONS = ['top','about','team','projects','expertise','ai','careers','dispatch','contact'];
 const secNav = document.getElementById('secNav');
 const secLinks = [...secNav.querySelectorAll('a')];
-const flowBar = document.getElementById('flowBar');
-const flowPrev = document.getElementById('flowPrev');
-const flowNext = document.getElementById('flowNext');
-const flowMid = document.getElementById('flowMid');
 let currentIdx = 0;
 
 function goTo(id){
@@ -1049,27 +917,9 @@ function updateFlow(){
   secLinks.forEach(a=>a.classList.toggle('active',a.dataset.sec===cur));
   const navLinks = [...document.querySelectorAll('nav.main a')];
   navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
-  flowBar.classList.toggle('show', scrollY > innerHeight*.5);
-  const hasPrev = idx > 0, hasNext = idx < SECTIONS.length-1;
-  flowPrev.style.visibility = hasPrev ? 'visible' : 'hidden';
-  flowNext.style.visibility = hasNext ? 'visible' : 'hidden';
-  flowPrev.textContent = hasPrev ? SECTIONS[idx-1].charAt(0).toUpperCase()+SECTIONS[idx-1].slice(1) : '';
-  flowNext.textContent = hasNext ? SECTIONS[idx+1].charAt(0).toUpperCase()+SECTIONS[idx+1].slice(1) : '';
-  flowMid.textContent = (idx+1)+' / '+SECTIONS.length;
-  // big arrows
-  const arrowL = document.getElementById('arrowLeft');
-  const arrowR = document.getElementById('arrowRight');
-  arrowL.classList.toggle('show', hasPrev && scrollY > innerHeight*.3);
-  arrowR.classList.toggle('show', hasNext && scrollY > innerHeight*.3);
 }
 
-flowPrev.addEventListener('click',()=>goTo(SECTIONS[currentIdx-1]));
-flowNext.addEventListener('click',()=>goTo(SECTIONS[currentIdx+1]));
 secLinks.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goTo(a.dataset.sec)}));
-
-// big arrows
-document.getElementById('arrowLeft').onclick = ()=>goTo(SECTIONS[currentIdx-1]);
-document.getElementById('arrowRight').onclick = ()=>goTo(SECTIONS[currentIdx+1]);
 
 // smooth scroll hash links
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
